@@ -722,7 +722,7 @@ a.case:hover .case__img { transform: scale(1.05); }
 .app-phone__island { position: absolute; z-index: 9; left: 50%; top: 10px; width: 92px; height: 26px; margin-left: -46px; border-radius: 99px; background: #0d0f0e; }
 .app-scr { position: absolute; inset: 0; padding: 46px 14px 14px; display: flex; flex-direction: column; gap: 10px; background: #f7f6f3; }
 .app-scr img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.w { display: block; border-radius: 8px; background: #e2e1dc; }
+.app-scr--wire .w { display: block; border-radius: 8px; background: #e2e1dc; }
 .w--bar { height: 18px; width: 45%; } .w--search { height: 34px; border-radius: 99px; } .w--hero { height: 130px; border-radius: 14px; }
 .w-row { display: flex; gap: 8px; } .w--chip { height: 24px; width: 54px; border-radius: 99px; }
 .w-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .w--card { height: 120px; border-radius: 12px; }

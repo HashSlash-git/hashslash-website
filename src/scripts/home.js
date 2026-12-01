@@ -159,8 +159,16 @@ export function initHome() {
       .to(core, { scale: coverScale, backgroundColor: '#d7ff00', duration: 1.1, ease: 'power3.in' }, 1.55);
 
     /* ---------- manifesto ---------- */
-    const words = splitWords($('[data-words]'));
-    gsap.fromTo(words, { opacity: .12 }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: '.manifesto', start: 'top 65%', end: 'bottom 75%', scrub: true } });
+    const hls = $$('.hl');
+    if (hls.length) { // each black block wipes in left to right while its white text is revealed with it
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.manifesto__hl', start: 'top 80%', end: 'bottom 50%', scrub: .6 } });
+      hls.forEach((h, i) => {
+        tl.fromTo($('.hl__bg', h), { scaleX: 0 }, { scaleX: 1, duration: 1 }, i * .8)
+          .fromTo($('.hl__in', h), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1 }, i * .8);
+      });
+    }
+    const words = splitWords($('.manifesto__sub'));
+    gsap.fromTo(words, { opacity: .12 }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: '.manifesto__sub', start: 'top 82%', end: 'bottom 70%', scrub: true } });
     gsap.from('.manifesto__script', { scale: 0, rotate: -30, duration: .9, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.manifesto__foot', start: 'top 85%' } });
 
     /* ---------- horizontal work (desktop) ---------- */
