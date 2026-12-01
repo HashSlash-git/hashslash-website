@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import KinMarche from '../components/KinMarche.astro';
+
+const title = 'Kin Marche | Quick Commerce Platform | HashSlash';
+const description = 'How HashSlash built a conversion-focused quick commerce platform for Kin Marche, delivering 3-hour delivery across the DRC.';
+---
+
+<Base title={title} description={description} bodyClass="is-kin-marche">
+  <KinMarche />
+</Base>
+
+<script>
+  import { initKinMarche } from '../scripts/kin-marche.js';
+  import { initCore } from '../scripts/core.js';
+  initKinMarche();
+  initCore();
+</script>
