@@ -111,28 +111,8 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </section>
   )}
 
-  <!-- ============ SERVICES ============ -->
-  <section class="services" id="services" aria-labelledby="services-h">
-    <header class="sec-head">
-      <p class="mono sec-head__idx">Capabilities</p>
-      <h2 class="sec-head__title display reveal" id="services-h">Three disciplines.<br /><span class="outline">Zero hand-offs.</span></h2>
-    </header>
-    <div class="caps">
-      {disciplines.map((d) => (
-        <article class="cap reveal">
-          <div class="cap__link">
-            <span class="cap__no mono">{d.no}</span>
-            <h3 class="cap__title display"><a class="stretch" href={`/services/${d.slug}/`} data-track="cta_click" data-cta={`hub_${d.slug}`} data-loc="services">{d.name === 'Business Growth' ? 'Growth' : d.name}</a></h3>
-            <p class="cap__out">{d.lede}</p>
-            <ul class="cap__list">
-              {servicesIn(d.slug).map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
-            </ul>
-            <span class="cap__cta">Explore {d.short.toLowerCase()} <span class="arr">&rarr;</span></span>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
+  <!-- ============ SELECTED WORK (client brands) ============ -->
+  <SelectedWork />
 
   <!-- ============ CROSSING BANDS ============ -->
   <section class="bands" aria-hidden="true">
@@ -188,8 +168,28 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </div>
   </section>
 
-  <!-- ============ SELECTED WORK (client brands) ============ -->
-  <SelectedWork />
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services" aria-labelledby="services-h">
+    <header class="sec-head">
+      <p class="mono sec-head__idx">Capabilities</p>
+      <h2 class="sec-head__title display reveal" id="services-h">Three disciplines.<br /><span class="outline">Zero hand-offs.</span></h2>
+    </header>
+    <div class="caps">
+      {disciplines.map((d) => (
+        <article class="cap reveal">
+          <div class="cap__link">
+            <span class="cap__no mono">{d.no}</span>
+            <h3 class="cap__title display"><a class="stretch" href={`/services/${d.slug}/`} data-track="cta_click" data-cta={`hub_${d.slug}`} data-loc="services">{d.name === 'Business Growth' ? 'Growth' : d.name}</a></h3>
+            <p class="cap__out">{d.lede}</p>
+            <ul class="cap__list">
+              {servicesIn(d.slug).map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+            </ul>
+            <span class="cap__cta">Explore {d.short.toLowerCase()} <span class="arr">&rarr;</span></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 
   <!-- ============ PROCESS ============ -->
   <section class="process" id="process" aria-labelledby="process-h">
