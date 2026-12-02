@@ -338,6 +338,8 @@ function enquiry() {
     steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
     prev.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
     bar.style.width = ((i + 1) / steps.length) * 100 + '%'; now.textContent = i + 1;
+    const picked = $('[data-picked]', form);
+    if (picked) picked.replaceChildren(...new FormData(form).getAll('services').map((v) => Object.assign(document.createElement('b'), { textContent: v })));
     const first = $('input, select, textarea', steps[i]);
     if (first && i > 0) first.focus({ preventScroll: true });
   };
@@ -359,6 +361,19 @@ function enquiry() {
     return err('');
   }
 
+  // tick each field as soon as it is good, and clear its error while the visitor fixes it
+  const checks = {
+    name: (v) => v.trim().length > 1,
+    phone: (v) => v.replace(/\D/g, '').length >= 7,
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
+  };
+  form.addEventListener('input', (e) => {
+    const check = checks[e.target.name];
+    if (!check) return;
+    const ok = check(e.target.value);
+    e.target.closest('.box')?.classList.toggle('is-ok', ok);
+    if (ok) { mark(e.target, false); err(''); }
+  });
   next.addEventListener('click', () => { if (!validate()) return; cur++; show(cur); track('lead_form_step', { step: cur + 1, location: form.dataset.loc }); });
   prev.addEventListener('click', () => { cur--; show(cur); });
 

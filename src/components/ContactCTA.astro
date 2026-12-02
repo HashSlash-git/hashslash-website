@@ -1,5 +1,6 @@
 ---
 import { formServices } from '../data/services.js';
+import { serviceIcons, uiIcons, fieldIcons } from '../data/icons.js';
 interface Props { line1?: string; line2?: string; sub?: string; preselect?: string; idx?: string; loc?: string; }
 const {
   line1 = 'Deploy',
@@ -18,11 +19,16 @@ const [l2a, ...l2rest] = line2.split(' ');
       <h2 class="display contact__title" id="contact-h"><span class="line"><span class="line__in">{line1}</span></span><span class="line"><span class="line__in">{l2a} <span class="lime">{l2rest.join(' ')}</span></span></span></h2>
       <p class="contact__sub">{sub}</p>
       <div class="routes">
-        <a class="route" href="#" data-book-url data-track="booking_start" data-loc={loc}>
-          <span class="route__t">Book a free strategy call</span><span class="route__d">30 min with a strategist · +91 72591 90306</span>
+        <a class="route route--main" href="#" data-book-url data-track="booking_start" data-loc={loc}>
+          <span class="route__tag">Recommended</span>
+          <span class="route__ic route__ic--cal" set:html={uiIcons.calendar} />
+          <span class="route__body"><span class="route__t">Book a free strategy call</span><span class="route__d">30 min with a strategist · Get a tailored growth plan</span></span>
+          <span class="route__go" set:html={uiIcons.arrow} />
         </a>
-        <a class="route" href="#" data-whatsapp data-track="whatsapp_click" data-loc={loc}>
-          <span class="route__t">Chat on WhatsApp</span><span class="route__d">Quick questions, fast replies</span>
+        <a class="route route--wa" href="#" data-whatsapp data-track="whatsapp_click" data-loc={loc}>
+          <span class="route__ic route__ic--wa" set:html={uiIcons.whatsapp} />
+          <span class="route__body"><span class="route__t">Chat on WhatsApp</span><span class="route__d">Quick questions, fast replies</span></span>
+          <span class="route__go" set:html={uiIcons.arrow} />
         </a>
       </div>
     </div>
@@ -43,7 +49,7 @@ const [l2a, ...l2rest] = line2.split(' ');
         <p class="enquiry__hint">Choose all that apply.</p>
         <div class="pills pills--tiles" role="group" aria-label="Services required">
           {formServices.map((v) => (
-            <label><input type="checkbox" name="services" value={v} checked={v === preselect} /><span>{v}</span></label>
+            <label><input type="checkbox" name="services" value={v} checked={v === preselect} /><span><i class="svc__box" aria-hidden="true"></i><i class="svc__ic" aria-hidden="true" set:html={serviceIcons[v] || ''} /><b>{v}</b></span></label>
           ))}
         </div>
         <p class="ferr" aria-live="polite"></p>
@@ -51,24 +57,50 @@ const [l2a, ...l2rest] = line2.split(' ');
 
       <fieldset class="fstep" data-step="2">
         <legend>Where do we reach you?</legend>
-        <div class="grid2">
-          <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
-          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
-          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label class="field"><span>Company <em>optional</em></span><input name="company" autocomplete="organization" /></label>
-          <label class="field">
-            <span>Industry <em>optional</em></span>
-            <select name="industry">
-              <option value="">Select your industry</option>
-              <option>E-commerce &amp; D2C</option>
-              <option>IT &amp; Healthcare</option>
-              <option>Hospitality</option>
-              <option>Real Estate</option>
-              <option>Other</option>
-            </select>
+        <p class="enquiry__hint">A strategist will review this and get back to you.</p>
+        <div class="picked"><span class="picked__k">You picked</span><span class="picked__list" data-picked></span></div>
+        <div class="boxes">
+          <label class="box">
+            <i class="box__ic" aria-hidden="true" set:html={fieldIcons.user} />
+            <span class="box__body"><span class="box__k">Name</span><input name="name" autocomplete="name" placeholder="Your name" required /></span>
+            <i class="box__ok" aria-hidden="true">✓</i>
           </label>
-          <label class="field"><span>Anything we should know? <em>optional</em></span><textarea name="description" rows="1" placeholder="Goals, timeline, links"></textarea></label>
+          <label class="box">
+            <i class="box__ic" aria-hidden="true" set:html={fieldIcons.phone} />
+            <span class="box__body"><span class="box__k">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required /></span>
+            <i class="box__ok" aria-hidden="true">✓</i>
+          </label>
+          <label class="box box--wide box--mid">
+            <i class="box__ic" aria-hidden="true" set:html={fieldIcons.mail} />
+            <span class="box__body"><span class="box__k">Work email</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></span>
+            <i class="box__ok" aria-hidden="true">✓</i>
+          </label>
         </div>
+        <details class="more">
+          <summary>Add company or project details <em>optional</em></summary>
+          <div class="more__body">
+            <div class="boxes">
+              <label class="box box--wide box--mid">
+            <i class="box__ic" aria-hidden="true" set:html={fieldIcons.building} />
+            <span class="box__body"><span class="box__k">Company</span><input name="company" autocomplete="organization" placeholder="Company name" /></span>
+            <i class="box__ok" aria-hidden="true">✓</i>
+          </label>
+              <label class="box box--wide">
+            <i class="box__ic" aria-hidden="true" set:html={fieldIcons.note} />
+            <span class="box__body"><span class="box__k">Anything we should know?</span><textarea name="description" rows="2" placeholder="Goals, timeline, links"></textarea></span>
+            <i class="box__ok" aria-hidden="true">✓</i>
+          </label>
+            </div>
+            <div class="indpick">
+              <p class="box__k" id={`ind-${loc}`}>Industry</p>
+              <div class="indpick__list" role="radiogroup" aria-labelledby={`ind-${loc}`}>
+                {['E-commerce & D2C', 'IT & Healthcare', 'Hospitality', 'Real Estate', 'Other'].map((v) => (
+                  <label><input type="radio" name="industry" value={v} /><span>{v}</span></label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </details>
         <p class="ferr" aria-live="polite"></p>
       </fieldset>
 
