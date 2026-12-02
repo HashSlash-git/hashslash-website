@@ -10,6 +10,9 @@ const IND_IMG: Record<string, string> = { 'ecommerce-d2c': '32% 60%', 'real-esta
 const cases = (await getCaseStudies()).slice(0, 6);
 const services = await getServices();
 const servicesIn = (d) => services.filter((s) => s.d === d);
+// Platforms visitors recognise get their logo in the capabilities list; everything else stays as text
+const LOGOS = [['Shopify', 'shopify'], ['WordPress', 'wordpress'], ['Meta', 'meta'], ['Google Ads', 'googleads'], ['LinkedIn', 'linkedin'], ['ChatGPT', 'openai'], ['CRM & Marketing', 'hubspot'], ['Analytics & Reporting', 'googleanalytics']];
+const logoOf = (name) => LOGOS.find(([k]) => name.startsWith(k))?.[1];
 // Approved client logos only, e.g. { name: 'Acme', src: '/logos/acme.svg' } (files in public/logos/)
 const clientLogos = [];
 const quoteCase = cases.find((c) => c.quote);
@@ -174,9 +177,21 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <span class="cap__no mono">{d.no}</span>
             <h3 class="cap__title display"><a class="stretch" href={`/services/${d.slug}/`} data-track="cta_click" data-cta={`hub_${d.slug}`} data-loc="services">{d.name === 'Business Growth' ? 'Growth' : d.name}</a></h3>
             <p class="cap__out">{d.lede}</p>
-            <ul class="cap__list">
-              {servicesIn(d.slug).map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
-            </ul>
+            <div class="cap__offer">
+              {[true, false].map((withLogo) => {
+                const items = servicesIn(d.slug).filter((s) => !!logoOf(s.name) === withLogo);
+                return items.length > 0 && (
+                  <ul class={`cap__list ${withLogo ? 'cap__list--logos' : ''}`}>
+                    {items.map((s, i) => (
+                      <li style={`--i:${i}`}><a href={`/services/${s.slug}/`}>
+                        {withLogo && <i class="cap__logo" aria-hidden="true" style={`--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${logoOf(s.name)}.svg)`}></i>}
+                        {s.name}
+                      </a></li>
+                    ))}
+                  </ul>
+                );
+              })}
+            </div>
             <span class="cap__cta">Explore {d.short.toLowerCase()} <span class="arr">&rarr;</span></span>
           </div>
         </article>

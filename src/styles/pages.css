@@ -72,8 +72,7 @@
 .cap__link { position: relative; }
 .stretch::after { content: ""; position: absolute; inset: 0; z-index: 0; }
 .cap__list, .cap__list a { position: relative; z-index: 1; }
-.cap__list li { padding: 0 !important; }
-.cap__list li a { display: block; padding: 5px 11px; }
+.cap__list li a { display: inline-flex; align-items: center; gap: 10px; padding: 3px 0; }
 .cap__list li a:hover { color: var(--text); }
 .cap__link:hover .cap__list li a:hover { color: var(--lime-ink); text-decoration: underline; }
 
