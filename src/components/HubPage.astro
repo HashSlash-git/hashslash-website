@@ -12,7 +12,6 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
 <section class="hub-hero">
   <div class="hero__grid" aria-hidden="true"></div>
   <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/services/">Services</a> / <span aria-current="page">{d.name}</span></nav>
-  <p class="mono svc-hero__eye">{d.name} &nbsp;·&nbsp; {list.length} services</p>
   <h1 class="display hub-hero__title" style={`--w:${longest}`}>
     <span class="line"><span class="line__in">{d.headline[0]}</span></span>
     <span class="line"><span class="line__in"><span class="lime">{d.headline[1]}</span></span></span>
@@ -57,7 +56,6 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
 
 <section class="process process--svc" aria-labelledby="hproc-h">
   <div class="process__side">
-    <p class="mono sec-head__idx">How we run it</p>
     <h2 class="display process__title" id="hproc-h">The<br /><span class="lime">{d.short.toLowerCase()}</span><br />playbook.</h2>
   </div>
   <ol class="steps">
@@ -69,7 +67,6 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
 </section>
 
 <section class="hub-others" aria-label="Other disciplines">
-  <p class="mono sec-head__idx">The rest of the #/. stack</p>
   <div class="hub-others__grid">
     {others.map((o) => (
       <a class="hub-other" href={`/services/${o.slug}/`}>

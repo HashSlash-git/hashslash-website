@@ -29,7 +29,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
   <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/services/">Services</a> / <a href={`/services/${d.slug}/`}>{d.name}</a> / <span aria-current="page">{s.name}</span></nav>
   <div class="svc-hero__grid">
     <div class="svc-hero__copy">
-      <p class="mono svc-hero__eye">{d.name}</p>
       <h1 class="display svc-hero__title" style={`--w:${longest}`}>{words.map((w) => <span class="line"><span class="line__in">{w}</span></span>)}</h1>
       <p class="svc-hero__lede">{s.tagline}</p>
       {s.forWho.length > 0 && <div class="svc-hero__for"><span class="mono">Built for</span>{s.forWho.map((f) => <span class="pill">{f}</span>)}</div>}
@@ -56,7 +55,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 <!-- SIGNS (self-qualification) -->
 {s.signs.length > 0 && <section class="signs" aria-labelledby="signs-h">
   <div class="signs__head">
-    <p class="mono sec-head__idx">Sounds familiar?</p>
     <h2 class="display signs__title reveal" id="signs-h">Tick what's<br /><span class="outline">true for you.</span></h2>
   </div>
   <div class="signs__list">
@@ -81,7 +79,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 <!-- WHAT'S INCLUDED -->
 {s.deliverables.length > 0 && <section class="incl" aria-labelledby="incl-h">
   <div class="incl__side">
-    <p class="mono sec-head__idx">What's included</p>
     <h2 class="display incl__title reveal" id="incl-h">Everything<br />you need.<br /><span class="outline">Nothing you don't.</span></h2>
   </div>
   <ol class="incl__list">
@@ -113,7 +110,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 <!-- PROCESS -->
 <section class="process process--svc" aria-labelledby="sp-h">
   <div class="process__side">
-    <p class="mono sec-head__idx">How we run it</p>
     <h2 class="display process__title" id="sp-h">The<br /><span class="lime">{d.short.toLowerCase()}</span><br />playbook.</h2>
   </div>
   <ol class="steps">
@@ -128,7 +124,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 
 <!-- CONNECTED -->
 {pairs.length > 0 && <section class="pairs" aria-labelledby="pairs-h">
-  <p class="mono sec-head__idx">All connected</p>
   <h2 class="display pairs__title reveal" id="pairs-h">{s.name} works<br /><span class="outline">even better with</span></h2>
   <div class="pairs__map">
     {pairs[0] && <a class="pair" href={`/services/${pairs[0].slug}/`}><span class="mono">{getDiscipline(pairs[0].d).name}</span><b>{pairs[0].name}</b><span class="pair__t">{pairs[0].tagline}</span><span class="mono lime">Explore &rarr;</span></a>}
@@ -166,7 +161,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 <!-- FAQ -->
 {s.faqs.length > 0 && <section class="faq" aria-labelledby="sfaq-h">
   <header class="sec-head">
-    <p class="mono sec-head__idx">FAQ</p>
     <h2 class="sec-head__title display reveal" id="sfaq-h">{s.name}<br /><span class="outline">questions.</span></h2>
   </header>
   <div class="faq__list">
