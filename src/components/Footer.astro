@@ -1,13 +1,9 @@
 ---
 import { disciplines } from '../data/services.js';
-import { getServices, getPages, getCaseStudies } from '../lib/content.js';
+import { getServices, getCaseStudies } from '../lib/content.js';
 const services = await getServices();
 const servicesIn = (d) => services.filter((s) => s.d === d);
-// Legal links appear only once those pages are published in WordPress
-const pages = await getPages();
 const hasWork = (await getCaseStudies()).length > 0;
-const privacy = pages.find((p) => /privacy/.test(p.slug));
-const terms = pages.find((p) => /terms/.test(p.slug));
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -34,6 +30,6 @@ const year = new Date().getFullYear();
   <p class="footer__word display" aria-hidden="true">{'HASHSLASH'.split('').map((l) => <span>{l}</span>)}</p>
   <div class="footer__base mono">
     <span>&copy; {year} HashSlash</span>
-    {(privacy || terms) && <span>{privacy && <a href={`/${privacy.slug}/`}>Privacy</a>}{privacy && terms && <> &nbsp;·&nbsp; </>}{terms && <a href={`/${terms.slug}/`}>Terms</a>}</span>}
+    <span><a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms/">Terms &amp; Conditions</a></span>
   </div>
 </footer>

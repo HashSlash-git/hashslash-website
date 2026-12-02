@@ -1,0 +1,14 @@
+---
+interface Props { title: string; updated: string; }
+const { title, updated } = Astro.props;
+const words = title.split(' ');
+const longest = Math.max(...words.map((w) => w.length));
+---
+<section class="hub-hero hub-hero--page">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <h1 class="display hub-hero__title" style={`--w:${longest}`}>
+    {words.map((w) => <span class="line"><span class="line__in">{w}</span></span>)}
+  </h1>
+  <div class="hub-hero__meta"><p class="svc-hero__lede">Last updated: {updated}</p></div>
+</section>
+<section class="prose-wrap"><div class="prose"><slot /></div></section>
