@@ -52,7 +52,6 @@ const ind = (await getIndustries()).find((i) => i.slug === c.industry);
       <div class="svc-list">
         {used.map((s, i) => (
           <a class="svc-row reveal" href={`/services/${s.slug}/`}>
-            <span class="mono svc-row__no">{String(i + 1).padStart(2, '0')}</span>
             <span class="display svc-row__name">{s.name}</span><span class="svc-row__t">{s.tagline}</span><span class="svc-row__go" aria-hidden="true">&rarr;</span>
           </a>
         ))}

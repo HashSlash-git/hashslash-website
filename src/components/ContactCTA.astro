@@ -20,10 +20,10 @@ const [l2a, ...l2rest] = line2.split(' ');
       <p class="contact__sub">{sub}</p>
       <div class="routes">
         <a class="route" href="#" data-book-url data-track="booking_start" data-loc={loc}>
-          <span class="route__k mono">01</span><span class="route__t">Book a free strategy call</span><span class="route__d">30 min with a strategist · +91 72591 90306</span>
+          <span class="route__t">Book a free strategy call</span><span class="route__d">30 min with a strategist · +91 72591 90306</span>
         </a>
         <a class="route" href="#" data-whatsapp data-track="whatsapp_click" data-loc={loc}>
-          <span class="route__k mono">02</span><span class="route__t">Chat on WhatsApp</span><span class="route__d">Quick questions, fast replies</span>
+          <span class="route__t">Chat on WhatsApp</span><span class="route__d">Quick questions, fast replies</span>
         </a>
       </div>
     </div>
@@ -35,56 +35,50 @@ const [l2a, ...l2rest] = line2.split(' ');
       <p hidden><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
       <div class="enquiry__top">
         <p class="mono">Project enquiry</p>
-        <p class="mono enquiry__step-label"><span data-step-now>1</span> / 3</p>
+        <p class="mono enquiry__step-label"><span data-step-now>1</span> / 2</p>
       </div>
       <div class="enquiry__bar"><span></span></div>
 
       <fieldset class="fstep is-active" data-step="1">
-        <legend>What do you need?</legend>
-        <div class="pills" role="group" aria-label="Services required">
+        <legend>What can we help with?</legend>
+        <p class="enquiry__hint">Choose all that apply.</p>
+        <div class="pills pills--tiles" role="group" aria-label="Services required">
           {formServices.map((v) => (
             <label><input type="checkbox" name="services" value={v} checked={v === preselect} /><span>{v}</span></label>
           ))}
         </div>
-        <label class="field">
-          <span>Industry</span>
-          <select name="industry" required>
-            <option value="">Select your industry</option>
-            <option>E-commerce &amp; D2C</option>
-            <option>IT &amp; Healthcare</option>
-            <option>Hospitality</option>
-            <option>Real Estate</option>
-            <option>Other</option>
-          </select>
-        </label>
         <p class="ferr" aria-live="polite"></p>
       </fieldset>
 
       <fieldset class="fstep" data-step="2">
-        <legend>Your brief</legend>
-        <label class="field">
-          <span>Tell us about the project</span>
-          <textarea name="description" rows="4" placeholder="Goals, timelines, links, anything useful" required></textarea>
-        </label>
-        <p class="ferr" aria-live="polite"></p>
-      </fieldset>
-
-      <fieldset class="fstep" data-step="3">
         <legend>Where do we reach you?</legend>
         <div class="grid2">
           <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
-          <label class="field"><span>Company</span><input name="company" autocomplete="organization" /></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
           <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+          <label class="field"><span>Company <em>optional</em></span><input name="company" autocomplete="organization" /></label>
+          <label class="field">
+            <span>Industry <em>optional</em></span>
+            <select name="industry">
+              <option value="">Select your industry</option>
+              <option>E-commerce &amp; D2C</option>
+              <option>IT &amp; Healthcare</option>
+              <option>Hospitality</option>
+              <option>Real Estate</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Anything we should know? <em>optional</em></span><textarea name="description" rows="1" placeholder="Goals, timeline, links"></textarea></label>
         </div>
         <p class="ferr" aria-live="polite"></p>
       </fieldset>
 
       <div class="enquiry__nav">
         <button type="button" class="btn btn--ghost" data-prev hidden>&larr; Back</button>
-        <button type="button" class="btn btn--lime" data-next>Next &rarr;</button>
-        <button type="submit" class="btn btn--lime" data-submit hidden>Send enquiry &rarr;</button>
+        <button type="button" class="btn btn--lime" data-next>Continue &rarr;</button>
+        <button type="submit" class="btn btn--lime" data-submit hidden>Request my consultation &rarr;</button>
       </div>
+      <p class="enquiry__note">No obligation. Prefer to chat? <a href="#" data-whatsapp data-track="whatsapp_click" data-loc={loc}>WhatsApp us</a></p>
 
     </form>
   </div>

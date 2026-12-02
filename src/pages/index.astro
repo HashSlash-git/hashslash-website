@@ -132,7 +132,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <div class="work__track">
         {cases.map((c, i) => (
           <a class="case" data-hue={(i % 4) + 1} href={`/work/${c.slug}/`}>
-            <div class="case__media">{c.image ? <img class="case__img" src={c.image} alt={c.imageAlt || ''} loading="lazy" /> : <span class="case__big display">0{i + 1}</span>}</div>
+            <div class="case__media">{c.image ? <img class="case__img" src={c.image} alt={c.imageAlt || ''} loading="lazy" /> : null}</div>
             <div class="case__body">
               <p class="case__meta mono">{c.client} &nbsp;·&nbsp; {(industries.find((x) => x.slug === c.industry) || {}).name || ''}</p>
               <h3 class="case__title">{c.title}</h3>
@@ -159,7 +159,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       {industries.map((ind) => (
         <a class={`ind ${IND_IMG[ind.slug] ? 'ind--img' : ''}`} href={`/industries/${ind.slug}/`} data-track="cta_click" data-cta={`industry_${ind.slug}`} data-loc="industries">
           {IND_IMG[ind.slug] && <img class="ind__img" src={`/img/industries/${ind.slug}.webp`} alt="" width="1100" height="825" loading="lazy" decoding="async" style={`object-position:${IND_IMG[ind.slug]}`} />}
-          <span class="ind__no mono">{ind.no}</span>
           <h3 class="ind__name display">{ind.name}</h3>
           <p class="ind__desc">{ind.tagline}</p>
           <span class="ind__cta mono">See the playbook &rarr;</span>
@@ -207,7 +206,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         ['Performance optimisation & scaling', 'Test, cut, double down. We scale what works and report on revenue.', 'You get: live dashboard + monthly growth review']
       ].map(([t, d, g], i) => (
         <li class="step">
-          <span class="step__no display">0{i + 1}</span>
           <div><h3 class="step__title">{t}</h3><p>{d}</p><p class="step__get mono">{g}</p></div>
         </li>
       ))}

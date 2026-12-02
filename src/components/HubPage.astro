@@ -11,7 +11,6 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
 ---
 <section class="hub-hero">
   <div class="hero__grid" aria-hidden="true"></div>
-  <span class="hub-hero__no display" aria-hidden="true">{d.no}</span>
   <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/services/">Services</a> / <span aria-current="page">{d.name}</span></nav>
   <p class="mono svc-hero__eye">{d.name} &nbsp;·&nbsp; {list.length} services</p>
   <h1 class="display hub-hero__title" style={`--w:${longest}`}>
@@ -30,7 +29,6 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
 <section class="svc-list" id="list" aria-label={`${d.name} services`}>
   {list.map((s, i) => (
     <a class="svc-row reveal" href={`/services/${s.slug}/`}>
-      <span class="mono svc-row__no">{String(i + 1).padStart(2, '0')}</span>
       <span class="display svc-row__name">{s.name}{s.slug === 'chatgpt-ads' && <span class="new mono">New</span>}</span>
       <span class="svc-row__t">{s.tagline}</span>
       <span class="svc-row__go" aria-hidden="true">&rarr;</span>
@@ -65,7 +63,7 @@ const longest = Math.max(...d.headline.join(' ').split(' ').map((w) => w.length)
   <ol class="steps">
     <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
     {d.process.map((p, i) => (
-      <li class="step"><span class="step__no display">0{i + 1}</span><div><p class="step__get mono">{p.w}</p><h3 class="step__title">{p.t}</h3><p>{p.d}</p></div></li>
+      <li class="step"><div><p class="step__get mono">{p.w}</p><h3 class="step__title">{p.t}</h3><p>{p.d}</p></div></li>
     ))}
   </ol>
 </section>

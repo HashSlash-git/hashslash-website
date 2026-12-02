@@ -346,23 +346,15 @@ function enquiry() {
 
   function validate() {
     const fd = new FormData(form);
-    if (cur === 0) {
-      mark(form.industry, !form.industry.value);
-      if (!fd.getAll('services').length) return err('Pick at least one service.');
-      if (!form.industry.value) return err('Select your industry.');
-    }
+    if (cur === 0 && !fd.getAll('services').length) return err('Pick at least one service.');
     if (cur === 1) {
-      const d = form.description; mark(d, !d.value.trim());
-      if (!d.value.trim()) return err('A line or two about the project helps us prepare.');
-    }
-    if (cur === 2) {
       const { name, email, phone } = form;
       const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
       const okPhone = phone.value.replace(/\D/g, '').length >= 7;
       mark(name, !name.value.trim()); mark(email, !okEmail); mark(phone, !okPhone);
       if (!name.value.trim()) return err('Your name, please.');
-      if (!okEmail) return err("That email doesn't look right.");
       if (!okPhone) return err('Add a phone number we can reach.');
+      if (!okEmail) return err("That email doesn't look right.");
     }
     return err('');
   }
@@ -385,7 +377,7 @@ function enquiry() {
       location.href = '/thank-you/'; // conversion page (also gives ad platforms a URL to count)
     } catch (ex) {
       err(ex.userMessage || 'Something went wrong sending that. Please try WhatsApp or email instead.');
-      submit.disabled = false; submit.innerHTML = 'Send enquiry &rarr;';
+      submit.disabled = false; submit.innerHTML = 'Request my consultation &rarr;';
     }
   });
   show(0);

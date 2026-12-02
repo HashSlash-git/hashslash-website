@@ -61,7 +61,7 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
   </div>
   <div class="signs__list">
     {s.signs.map((t, i) => (
-      <button type="button" class="sign" aria-pressed="false"><span class="sign__box" aria-hidden="true"></span><span class="mono sign__no">0{i + 1}</span><span>{t}</span></button>
+      <button type="button" class="sign" aria-pressed="false"><span class="sign__box" aria-hidden="true"></span><span>{t}</span></button>
     ))}
     <div class="signs__verdict" aria-live="polite">
       <p class="signs__msg">Tap the ones that sound like you.</p>
@@ -85,7 +85,7 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
     <h2 class="display incl__title reveal" id="incl-h">Everything<br />you need.<br /><span class="outline">Nothing you don't.</span></h2>
   </div>
   <ol class="incl__list">
-    {s.deliverables.map((x, i) => <li class="reveal"><span class="mono">{String(i + 1).padStart(2, '0')}</span>{x}</li>)}
+    {s.deliverables.map((x, i) => <li class="reveal">{x}</li>)}
   </ol>
 </section>}
 
@@ -120,7 +120,6 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
     <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
     {d.process.map((p, i) => (
       <li class="step">
-        <span class="step__no display">0{i + 1}</span>
         <div><p class="step__get mono">{p.w}</p><h3 class="step__title">{p.t}</h3><p>{p.d}</p></div>
       </li>
     ))}

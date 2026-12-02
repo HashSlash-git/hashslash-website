@@ -19,7 +19,6 @@ const faqLd = ind.faqs.length ? { '@context': 'https://schema.org', '@type': 'FA
 
   <section class="hub-hero">
     <div class="hero__grid" aria-hidden="true"></div>
-    {ind.no && <span class="hub-hero__no display" aria-hidden="true">{ind.no}</span>}
     <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/#industries">Industries</a> / <span aria-current="page">{ind.name}</span></nav>
     <p class="mono svc-hero__eye">Industry playbook</p>
     <h1 class="display hub-hero__title" style={`--w:${longest}`}>
@@ -41,7 +40,7 @@ const faqLd = ind.faqs.length ? { '@context': 'https://schema.org', '@type': 'FA
         <h2 class="display signs__title reveal" id="pains-h">Tick what's<br /><span class="outline">true for you.</span></h2>
       </div>
       <div class="signs__list">
-        {ind.pains.map((t, i) => <button type="button" class="sign" aria-pressed="false"><span class="sign__box" aria-hidden="true"></span><span class="mono sign__no">0{i + 1}</span><span>{t}</span></button>)}
+        {ind.pains.map((t, i) => <button type="button" class="sign" aria-pressed="false"><span class="sign__box" aria-hidden="true"></span><span>{t}</span></button>)}
         <div class="signs__verdict" aria-live="polite">
           <p class="signs__msg">Tap the ones that sound like you.</p>
           <a class="btn btn--lime signs__cta" href="#contact" data-track="cta_click" data-cta={`signs_${ind.slug}`} data-loc="industry_signs">Get a free growth audit <span class="arr">&rarr;</span></a>
@@ -60,7 +59,6 @@ const faqLd = ind.faqs.length ? { '@context': 'https://schema.org', '@type': 'FA
       <div class="svc-list">
         {recs.map((s, i) => (
           <a class="svc-row reveal" href={`/services/${s.slug}/`}>
-            <span class="mono svc-row__no">{String(i + 1).padStart(2, '0')}</span>
             <span class="display svc-row__name">{s.name}</span>
             <span class="svc-row__t">{s.tagline}</span>
             <span class="svc-row__go" aria-hidden="true">&rarr;</span>

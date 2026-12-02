@@ -1,7 +1,7 @@
 ---
 // "Selected work": homepage section between Industries and Process.
 // Every class is prefixed sw- so nothing collides with the homepage's own .work, .chip, .line or .reveal code.
-import { brands, esc, pad, brandStyle, realHTML } from '../lib/selected-work';
+import { brands, esc, brandStyle, realHTML } from '../lib/selected-work';
 const first = brands[0];
 ---
 <section class="sw" id="selected-work" aria-labelledby="sw-title">
@@ -26,7 +26,6 @@ const first = brands[0];
         {brands.map((b, i) => (
           <li role="presentation">
             <button class={`sw-ix${i === 0 ? ' is-on' : ''}`} type="button" role="tab" id={`sw-tab-${i}`} aria-controls="sw-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
-              <span class="mono sw-ix__no">{pad(i + 1)}</span>
               <span class="sw-ix__slash" aria-hidden="true">/</span>
               <span class="sw-ix__name">{b.name}</span>
               <span class="mono sw-ix__mkt">{b.market}</span>
@@ -112,17 +111,15 @@ html:not(.motion) .sw-wall__set+.sw-wall__set{display:none}
 .sw-explore{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:stretch;margin-top:clamp(48px,8vh,88px)}
 .sw-index__label{color:var(--muted);margin:0 0 12px}
 .sw-index{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.sw-ix{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:2.4em 1em minmax(0,1fr) auto;align-items:baseline;gap:6px;width:100%;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--muted);transition:color .3s var(--ease)}
-.sw-ix__no{font-size:.66rem;color:var(--muted);transition:color .3s}
+.sw-ix{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:1em minmax(0,1fr) auto;align-items:baseline;gap:6px;width:100%;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--muted);transition:color .3s var(--ease)}
 .sw-ix__slash{color:var(--lime);font-weight:800;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .45s var(--sw-expo)}
 .sw-ix__name{font-family:var(--f-display);font-stretch:112%;font-weight:780;text-transform:uppercase;font-size:clamp(.95rem,1.25vw,1.3rem);line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw-ix__mkt{font-size:.6rem;color:var(--muted);white-space:nowrap}
 .sw-ix__bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .sw-ix:hover,.sw-ix.is-on{color:var(--text)}
-.sw-ix.is-on .sw-ix__no{color:var(--lime)}
 .sw-ix.is-on .sw-ix__slash{opacity:1;transform:none}
 .sw-ix:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media (max-width:1199px){.sw-ix__mkt{display:none}.sw-ix{grid-template-columns:2.4em 1em minmax(0,1fr)}}
+@media (max-width:1199px){.sw-ix__mkt{display:none}.sw-ix{grid-template-columns:1em minmax(0,1fr)}}
 
 .sw-stage{--p:1;position:relative;min-height:30rem;border:1px solid var(--line);background:var(--bg-2);overflow:hidden;isolation:isolate}
 .sw-stage__view{position:absolute;inset:0}

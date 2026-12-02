@@ -167,7 +167,7 @@ const products = [
       <p class="mono sec-head__idx">How it works</p>
       <h2 class="display moment__title">{moment.label}</h2>
       <ol class="moment__steps">
-        {steps.map((s, i) => <li class={i === 0 ? 'is-on' : ''}><span class="mono">0{i + 1}</span>{s}</li>)}
+        {steps.map((s, i) => <li class={i === 0 ? 'is-on' : ''}>{s}</li>)}
       </ol>
       <div class="moment__bar" aria-hidden="true"><span></span></div>
     </div>

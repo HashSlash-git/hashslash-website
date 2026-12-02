@@ -32,7 +32,6 @@ const servicesIn = (d) => services.filter((s) => s.d === d);
       <div class="svc-list svc-list--tight">
         {servicesIn(d.slug).map((s, i) => (
           <a class="svc-row reveal" href={`/services/${s.slug}/`}>
-            <span class="mono svc-row__no">{String(i + 1).padStart(2, '0')}</span>
             <span class="display svc-row__name">{s.name}{s.slug === 'chatgpt-ads' && <span class="new mono">New</span>}</span>
             <span class="svc-row__t">{s.tagline}</span>
             <span class="svc-row__go" aria-hidden="true">&rarr;</span>
