@@ -322,6 +322,11 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 }
 .manifesto__sub b { font-style: italic; font-weight: 900; }
 .manifesto__sub .w { display: inline-block; }
+/* desktop: smaller, wider measure (phones keep the sizes above) */
+@media (min-width: 769px) {
+  .manifesto__hl { font-size: clamp(1.8rem, 3.1vw, 3.4rem); line-height: 1.1; }
+  .manifesto__sub { font-size: clamp(1.35rem, 2.15vw, 2.35rem); line-height: 1.18; max-width: 38ch; }
+}
 .manifesto__foot { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-top: clamp(40px, 8vh, 96px); padding-top: 20px; border-top: 1.5px solid currentColor; }
 .manifesto__trio { font-size: clamp(1rem, 2vw, 1.7rem); }
 .manifesto__script { color: var(--lime-ink); font-size: clamp(1.6rem, 3vw, 2.6rem); transform: rotate(-4deg); display: inline-block; }
@@ -669,7 +674,9 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .picked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .picked__k { color: var(--muted); font-size: .8rem; margin-right: 2px; }
 .picked__list { display: contents; }
-.picked__list b { padding: 5px 11px; border-radius: 999px; background: rgba(215,255,0,.1); border: 1px solid rgba(215,255,0,.35); font-weight: 550; font-size: .8rem; }
+.picked__list b { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(215,255,0,.1); border: 1px solid rgba(215,255,0,.35); color: var(--lime); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.picked__list b svg { width: 20px; height: 20px; }
+.picked__list b:hover { transform: translateY(-3px) rotate(-8deg) scale(1.1); }
 .box--mid { align-items: center; }
 .box__ok { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--lime-ink); font-style: normal; font-size: .72rem; font-weight: 800; transform: scale(0); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
 .box.is-ok .box__ok { transform: scale(1); }

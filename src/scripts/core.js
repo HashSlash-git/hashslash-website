@@ -339,7 +339,14 @@ function enquiry() {
     prev.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
     bar.style.width = ((i + 1) / steps.length) * 100 + '%'; now.textContent = i + 1;
     const picked = $('[data-picked]', form);
-    if (picked) picked.replaceChildren(...new FormData(form).getAll('services').map((v) => Object.assign(document.createElement('b'), { textContent: v })));
+    // icons only: copy each picked tile's logo, keeping its name for hover and screen readers
+    if (picked) picked.replaceChildren(...$$('input[name="services"]:checked', form).map((el) => {
+      const chip = document.createElement('b');
+      chip.title = el.value; chip.setAttribute('role', 'img'); chip.setAttribute('aria-label', el.value);
+      const svg = $('.svc__ic svg', el.parentElement);
+      if (svg) chip.append(svg.cloneNode(true));
+      return chip;
+    }));
     const first = $('input, select, textarea', steps[i]);
     if (first && i > 0) first.focus({ preventScroll: true });
   };
