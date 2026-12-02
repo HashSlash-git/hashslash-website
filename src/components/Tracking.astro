@@ -1,0 +1,35 @@
+---
+const PIXEL_ID = '1152021977755239';
+const CLARITY_ID = 'zmpjx288em';
+---
+<script is:inline define:vars={{ PIXEL_ID, CLARITY_ID }}>
+  /* Meta Pixel and Microsoft Clarity. Calls queue at once; their files are only fetched after the
+     page has loaded (or on the first interaction), so they never delay rendering. */
+  (function () {
+    if (window.fbq || !/(^|\.)hash-slash\.com$/.test(location.hostname)) return; // local previews stay out of the data
+
+    var n = window.fbq = window._fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    n('init', PIXEL_ID);
+    n('track', 'PageView');
+
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+
+    var done = false, signals = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    function add(src) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    }
+    function load() {
+      if (done) return;
+      done = true;
+      add('https://connect.facebook.net/en_US/fbevents.js');
+      add('https://www.clarity.ms/tag/' + CLARITY_ID);
+    }
+    signals.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    if (document.readyState === 'complete') setTimeout(load, 1500);
+    else addEventListener('load', function () { setTimeout(load, 1500); });
+  })();
+</script>

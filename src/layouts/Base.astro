@@ -4,6 +4,7 @@ import '../styles/global.css';
 import '../styles/pages.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Tracking from '../components/Tracking.astro';
 
 interface Props { title: string; description: string; bodyClass?: string; }
 const { title, description, bodyClass = '' } = Astro.props;
@@ -36,8 +37,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     })();
   </script>
   <slot name="head" />
+  <Tracking />
 </head>
 <body class={bodyClass}>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1152021977755239&ev=PageView&noscript=1" /></noscript>
   <a class="skip" href="#main">Skip to content</a>
   <Nav />
   <main id="main"><slot /></main>
