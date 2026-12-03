@@ -718,8 +718,10 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .footer__col .mono { color: var(--muted); margin: 0 0 6px; }
 .footer__col a { color: #c3c7c1; transition: color .25s; }
 .footer__col a:hover { color: var(--lime); }
-.footer__word { display: flex; justify-content: space-between; font-size: 11.2vw; line-height: .8; margin: clamp(48px, 10vh, 120px) 0 24px; color: var(--text); overflow: hidden; }
-.footer__word span { display: inline-block; }
+.footer__stroke { display: block; width: 100%; height: clamp(76px, 19vw, 340px); margin: clamp(32px, 7vh, 88px) 0 16px; overflow: visible; }
+.footer__stroke .tratto, .footer__stroke .riempi, .footer__stroke .filo, .footer__stroke .scia { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+.footer__stroke .scia { stroke: var(--lime); }
+.footer__stroke .punto { fill: var(--lime); }
 .footer__base { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; flex-wrap: wrap; }
 .footer__base a:hover { color: var(--lime); }
 

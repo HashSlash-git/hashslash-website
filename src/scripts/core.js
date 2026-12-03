@@ -226,7 +226,15 @@ function sharedMotion() {
     gsap.fromTo('.contact__title .line__in', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 70%' } });
     gsap.from('.enquiry', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 60%' } });
   }
-  gsap.fromTo('.footer__word span', { yPercent: 100 }, { yPercent: 0, duration: 1, stagger: .045, ease: 'expo.out', scrollTrigger: { trigger: '.footer__word', start: 'top 95%' } });
+  // the footer logo is drawn the first time it scrolls into view
+  const stroke = document.querySelector('[data-stroke-logo]');
+  if (stroke) {
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import('./stroke-logo.js').then((m) => m.strokeLogo(stroke));
+    }, { threshold: .6 }).observe(stroke);
+  }
 
   // magnetic CTAs
   if (matchMedia('(pointer: fine)').matches) {

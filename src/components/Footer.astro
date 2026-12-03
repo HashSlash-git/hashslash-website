@@ -27,7 +27,10 @@ const year = new Date().getFullYear();
       {hasWork && <a href="/#work">Work</a>}<a href="/#industries">Industries</a><a href="/#faq">FAQ</a>
     </div>
   </div>
-  <p class="footer__word display" aria-hidden="true">{'HASHSLASH'.split('').map((l) => <span>{l}</span>)}</p>
+  <svg class="footer__stroke display" data-stroke-logo aria-hidden="true">
+    <defs data-defs></defs>
+    <g data-world><g data-picture></g><g data-pieces></g><g data-links></g><path class="scia" data-glint /><g data-nib><rect class="punto" data-nib-rect /></g></g>
+  </svg>
   <div class="footer__base mono">
     <span>&copy; {year} HashSlash</span>
     <span><a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms/">Terms &amp; Conditions</a></span>
