@@ -22,3 +22,19 @@ Options -Indexes
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# ---- Redirects for old WordPress URLs (added 2026-12-04). Patterns are relative to the site root. ----
+# Old pages that still get impressions or backlinks -> their nearest new page.
+RewriteRule ^talk-to-us/?$ https://hash-slash.com/#contact [R=301,NE,L]
+RewriteRule ^growth-service-page/?$ https://hash-slash.com/services/growth/ [R=301,L]
+RewriteRule ^marketing/?$ https://hash-slash.com/services/marketing/ [R=301,L]
+RewriteRule ^ai-agentic-development/?$ https://hash-slash.com/services/ai-integrations/ [R=301,L]
+RewriteRule ^privacy-policy-2/?$ https://hash-slash.com/privacy-policy/ [R=301,L]
+RewriteRule ^terms-conditions/?$ https://hash-slash.com/terms/ [R=301,L]
+RewriteRule ^post-corporate-digital-agency/?$ https://hash-slash.com/ [R=301,L]
+# Old blog hubs: the target depends on whether a /blog/ section comes back, so they stay 404 for now.
+# RewriteRule ^(tech-resources|knowledge-hub)/?$ https://hash-slash.com/blog/ [R=301,L]
+
+# Spam pages planted during the 2026 hack: 410 Gone makes Google drop them faster than a 404.
+RewriteRule (casino|kazino|magicqa|freshbet|pinco|chicken-road) - [G,NC]
+RewriteRule ^(manga|sushi)\.php$ - [G,NC]
