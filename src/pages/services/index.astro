@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { disciplines } from '../../data/services.js';
 import { getServices } from '../../lib/content.js';
+import { seoFor } from '../../data/seo.js';
 const services = await getServices();
 const servicesIn = (d) => services.filter((s) => s.d === d);
 ---
-<Base title="Services | HashSlash: Build, Market, Scale" description="Every HashSlash service in one place: development, performance marketing (Meta, Google, LinkedIn and ChatGPT ads), SEO, CRM, automation and growth.">
+<Base title={seoFor('/services/').title ?? "Services | HashSlash: Build, Market, Scale"} description={seoFor('/services/').description ?? "Every HashSlash service in one place: development, performance marketing (Meta, Google, LinkedIn and ChatGPT ads), SEO, CRM, automation and growth."}>
   <section class="hub-hero hub-hero--all">
     <div class="hero__grid" aria-hidden="true"></div>
     <h1 class="display hub-hero__title" style="--w:11">

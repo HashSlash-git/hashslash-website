@@ -4,6 +4,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 import { disciplines } from '../data/services.js';
 import { getServices, getIndustries, getCaseStudies } from '../lib/content.js';
+import { seoFor } from '../data/seo.js';
 const industries = await getIndustries();
 // Industry panel photos in public/img/industries/{slug}.webp, with the focal point kept in view when the panel is narrow
 const IND_IMG: Record<string, string> = { 'ecommerce-d2c': '32% 60%', 'real-estate': '55% 40%', 'hospitality': '68% 70%', 'it-healthcare': '30% 50%' };
@@ -33,7 +34,7 @@ const faqs = [
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="HashSlash | We Build. We Market. We Scale." description="HashSlash is a digital growth partner connecting technology, performance marketing and business growth: Shopify and custom builds, Meta, Google, LinkedIn and ChatGPT ads, SEO, CRM and automation.">
+<Base title={seoFor('/').title ?? "HashSlash | We Build. We Market. We Scale."} description={seoFor('/').description ?? "HashSlash is a digital growth partner connecting technology, performance marketing and business growth: Shopify and custom builds, Meta, Google, LinkedIn and ChatGPT ads, SEO, CRM and automation."}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
 
   <!-- ============ HERO ============ -->

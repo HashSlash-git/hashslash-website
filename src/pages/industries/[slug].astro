@@ -2,11 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { getIndustries, getServices, getCaseStudies } from '../../lib/content.js';
+import { seoFor } from '../../data/seo.js';
 
 export async function getStaticPaths() {
   return (await getIndustries()).map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
 }
 const { ind } = Astro.props;
+const meta = seoFor(`/industries/${ind.slug}/`);
 const all = await getServices();
 const recs = ind.services.map((slug) => all.find((s) => s.slug === slug)).filter(Boolean);
 const cases = (await getCaseStudies()).filter((c) => c.industry === ind.slug);
@@ -14,7 +16,7 @@ const words = ind.name.split(' ');
 const longest = Math.max(...words.map((w) => w.length));
 const faqLd = ind.faqs.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ind.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
-<Base title={`${ind.name} Marketing & Development | HashSlash`} description={ind.tagline} bodyClass="is-service is-industry">
+<Base title={meta.title ?? `${ind.name} Marketing & Development | HashSlash`} description={meta.description ?? ind.tagline} bodyClass="is-service is-industry">
   {faqLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />}
 
   <section class="hub-hero">

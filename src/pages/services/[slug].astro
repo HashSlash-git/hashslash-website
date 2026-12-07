@@ -4,6 +4,7 @@ import ServicePage from '../../components/ServicePage.astro';
 import HubPage from '../../components/HubPage.astro';
 import { disciplines, getDiscipline } from '../../data/services.js';
 import { getServices } from '../../lib/content.js';
+import { seoFor } from '../../data/seo.js';
 
 export async function getStaticPaths() {
   const services = await getServices();
@@ -16,8 +17,9 @@ export async function getStaticPaths() {
 
 const { kind, item } = Astro.props;
 const isHub = kind === 'hub';
-const title = isHub ? `${item.name} Services | HashSlash` : `${item.name} | ${getDiscipline(item.d).name} | HashSlash`;
-const description = isHub ? item.lede : item.tagline;
+const meta = seoFor(`/services/${item.slug}/`);
+const title = meta.title ?? (isHub ? `${item.name} Services | HashSlash` : `${item.name} | ${getDiscipline(item.d).name} | HashSlash`);
+const description = meta.description ?? (isHub ? item.lede : item.tagline);
 const site = Astro.site?.toString().replace(/\/$/, '') || '';
 const ld = isHub ? null : [
   {
