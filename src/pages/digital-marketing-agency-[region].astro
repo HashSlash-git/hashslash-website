@@ -1,0 +1,120 @@
+---
+// Region landing pages (/digital-marketing-agency-bengaluru/, /digital-marketing-agency-uae/).
+// Content lives in src/data/regions.js; layout reuses the industry page classes.
+import Base from '../layouts/Base.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { regions, regionPath } from '../data/regions.js';
+import { getServices, getIndustries } from '../lib/content.js';
+import work from '../data/selected-work.json';
+
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const [allServices, allIndustries] = await Promise.all([getServices(), getIndustries()]);
+const recs = r.services.map((slug) => allServices.find((s) => s.slug === slug)).filter(Boolean);
+const inds = r.industries.map((slug) => allIndustries.find((i) => i.slug === slug)).filter(Boolean);
+const brands = work.slice(0, 8).map((b) => b.name);
+const longest = Math.max(...r.h1.flatMap((l) => l.split(' ')).map((w) => w.length));
+const site = Astro.site?.toString().replace(/\/$/, '') || '';
+const url = site + regionPath(r.slug);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService', '@id': `${site}/#business`, name: 'HashSlash', url: site + '/',
+      telephone: '+91 72591 90306', email: 'sales@hash-slash.com',
+      address: { '@type': 'PostalAddress', streetAddress: '5th Cross, 434-D, Swami Vivekananda Road, HBR Layout 2nd Block, Stage 1', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560043', addressCountry: 'IN' },
+      areaServed: r.areaServed
+    },
+    { '@type': 'FAQPage', mainEntity: r.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
+      { '@type': 'ListItem', position: 2, name: r.crumb, item: url }
+    ] }
+  ]
+};
+---
+<Base title={r.title} description={r.description} bodyClass="is-service is-industry is-region">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+
+  <section class="hub-hero region-hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{r.crumb}</span></nav>
+    <h1 class="display hub-hero__title" style={`--w:${longest}`}>
+      {r.h1.map((l, i) => <span class="line"><span class="line__in">{i === r.h1.length - 1 ? <span class="lime">{l}</span> : l}</span></span>)}
+    </h1>
+    <div class="hub-hero__meta">
+      <p class="svc-hero__lede">{r.lede}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--lime btn--lg magnetic" href="#contact" data-book data-track="booking_start" data-loc={`region_${r.slug}`}>Book a free strategy call <span class="arr">&rarr;</span></a>
+        <a class="btn btn--ghost btn--lg" href="#" data-whatsapp data-track="whatsapp_click" data-loc={`region_${r.slug}`}>WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="playbook" class="svc-block" aria-labelledby="rs-h">
+    <header class="svc-block__head">
+      <span class="mono lime">Services</span>
+      <h2 class="display svc-block__title" id="rs-h">What we run for {r.name} businesses</h2>
+      <p class="muted">{r.servicesIntro}</p>
+    </header>
+    <div class="svc-list">
+      {recs.map((s) => (
+        <a class="svc-row reveal" href={`/services/${s.slug}/`} data-track="cta_click" data-cta={`region_service_${s.slug}`} data-loc={`region_${r.slug}`}>
+          <span class="display svc-row__name">{s.name}</span>
+          <span class="svc-row__t">{s.tagline}</span>
+          <span class="svc-row__go" aria-hidden="true">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="svc-block" aria-labelledby="ri-h">
+    <header class="svc-block__head">
+      <span class="mono lime">Industries</span>
+      <h2 class="display svc-block__title" id="ri-h">Who we work with</h2>
+      <p class="muted">Brands we've worked with include {brands.slice(0, -1).join(', ')} and {brands[brands.length - 1]}.</p>
+    </header>
+    <div class="svc-list">
+      {inds.map((i) => (
+        <a class="svc-row reveal" href={`/industries/${i.slug}/`} data-track="cta_click" data-cta={`region_industry_${i.slug}`} data-loc={`region_${r.slug}`}>
+          <span class="display svc-row__name">{i.name}</span>
+          <span class="svc-row__t">{i.tagline}</span>
+          <span class="svc-row__go" aria-hidden="true">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="svc-block" aria-labelledby="rh-h">
+    <header class="svc-block__head">
+      <span class="mono lime">How we work</span>
+      <h2 class="display svc-block__title" id="rh-h">One team, no hand-offs</h2>
+    </header>
+    <div class="region-how">
+      {r.how.map(([t, d]) => <div class="region-how__item reveal"><h3 class="region-how__t">{t}</h3><p class="muted">{d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="rfaq-h">
+    <header class="sec-head"><h2 class="sec-head__title display reveal" id="rfaq-h">Straight<br /><span class="outline">answers.</span></h2></header>
+    <div class="faq__list">{r.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+
+  <ContactCTA idx="Let's talk" line1="Let's grow" line2="your business." loc={`region_${r.slug}`} />
+</Base>
+
+<style is:global>
+  .region-hero > .crumbs { position: relative; top: auto; left: auto; }
+  .region-how { padding: 0 var(--gutter) clamp(60px, 10vh, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 28px); }
+  .region-how__item { padding: clamp(20px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); }
+  .region-how__t { font-family: var(--f-display); font-stretch: 112%; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.1; margin-bottom: .6em; }
+</style>
+
+<script>
+  import { initService } from '../scripts/service.js';
+  import { initCore } from '../scripts/core.js';
+  initService();
+  initCore();
+</script>

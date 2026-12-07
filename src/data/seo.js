@@ -1,7 +1,7 @@
 // Search titles and meta descriptions, approved 7 Dec 2026.
 // Overrides only the <title> and meta description; page copy and WordPress content are untouched.
 export const seo = {
-  "/": { title: "HashSlash | Digital Marketing & Web Development Agency", description: "Websites, Shopify stores, Meta and Google Ads, SEO and AI automation from one team, built to turn traffic into leads. Book a free strategy call today." },
+  "/": { title: "HashSlash | Digital Marketing & Web Development Agency", description: "Bengaluru-based team for websites, Shopify, Meta and Google Ads, SEO and AI automation, serving India and the UAE. Book a free strategy call today." },
   "/services/": { title: "Digital Marketing & Development Services | HashSlash", description: "Web development, Shopify, Meta, Google, LinkedIn and ChatGPT ads, SEO, CRM and AI automation, all run by one team. See every service and book a free call." },
   "/services/dev-tech/": { title: "Web, App & Shopify Development Services | HashSlash", description: "Custom websites, Shopify stores, WordPress, mobile apps, CRMs and AI integrations, built fast and wired into your marketing from day one. Book a free call." },
   "/services/marketing/": { title: "Performance Marketing: Ads, SEO & Social | HashSlash", description: "Meta, Google, LinkedIn and ChatGPT ads, SEO, social and creative running off one shared data layer, so spend is tracked to revenue. Book a free strategy call." },

@@ -1,17 +1,18 @@
 /* Articles brought back from the old WordPress site, published at their original URLs (/<slug>/).
    This list is an ALLOW-LIST on purpose: the WordPress install was hacked and still holds spam posts,
    so a post only goes live once its slug is added here in a reviewed commit.
-   services: related service slugs (first = the main offer, used for the hero CTA). */
+   services: related service slugs (first = the main offer, used for the hero CTA).
+   region: optional region slug from regions.js; adds a link to that region page in the mid-article CTA. */
 export const articles = [
   { slug: 'headless-cms-vs-monolithic', services: ['custom-websites', 'shopify-ecommerce', 'wordpress-development'] },
-  { slug: 'ai-agent-adoption-india-2026', services: ['ai-integrations', 'growth-consulting'] },
+  { slug: 'ai-agent-adoption-india-2026', services: ['ai-integrations', 'growth-consulting'], region: 'bengaluru' },
   { slug: 'seo-vs-aeo-vs-geo', services: ['seo', 'chatgpt-ads'] },
   { slug: 'seo-vs-geo-action-plan', services: ['seo', 'chatgpt-ads'] },
   { slug: 'aeo-checklist', services: ['seo'] },
   { slug: 'website-invisible-to-chatgpt', services: ['seo', 'chatgpt-ads', 'custom-websites'] },
   { slug: 'why-google-rankings-dont-matter-anymore', services: ['seo', 'chatgpt-ads'] },
   { slug: 'mastering-aeo-and-sge-why-semantic-seo-is-replacing-traditional-search-rankings', services: ['seo'] },
-  { slug: 'best-seo-agency-in-bangalore', services: ['seo'] },
+  { slug: 'best-seo-agency-in-bangalore', services: ['seo'], region: 'bengaluru' },
   { slug: 'tiktok-seo-for-businesses', services: ['social-media', 'seo', 'content-video'] },
   { slug: 'how-to-trigger-algorithmic-resonance', services: ['social-media', 'content-video'] },
   { slug: 'beating-creative-fatigue', services: ['content-video', 'meta-ads'] },

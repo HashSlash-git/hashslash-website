@@ -1,6 +1,7 @@
 /* XML sitemap, built from the same content the page routes use, so it never lists a page that wasn't built.
    Leaves out the 404 and /thank-you/ pages (both noindex). */
 import { disciplines } from '../data/services.js';
+import { regions, regionPath } from '../data/regions.js';
 import { getServices, getIndustries, getCaseStudies, getPages, getArticles } from '../lib/content.js';
 
 const SITE = 'https://hash-slash.com';
@@ -15,6 +16,7 @@ export async function GET() {
     ...disciplines.map((d) => `/services/${d.slug}/`),
     ...services.filter((s) => !hubSlugs.has(s.slug)).map((s) => `/services/${s.slug}/`),
     ...industries.map((i) => `/industries/${i.slug}/`),
+    ...regions.map((r) => regionPath(r.slug)),
     ...cases.map((c) => `/work/${c.slug}/`),
     ...pages.map((p) => `/${p.slug}/`),
     ...articles.map((a) => `/${a.slug}/`),
