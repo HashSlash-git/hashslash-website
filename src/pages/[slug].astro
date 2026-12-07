@@ -1,26 +1,56 @@
 ---
-/* Any top-level WordPress Page (About, Privacy, Terms, landing pages…) */
+/* Any top-level WordPress Page (About, Privacy, Terms, landing pages…), and the articles brought back
+   from the old site at their original URLs (allow-listed in src/data/articles.js). */
 import Base from '../layouts/Base.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { getPages } from '../lib/content.js';
+import ArticlePage from '../components/ArticlePage.astro';
+import { getPages, getArticles } from '../lib/content.js';
 
 export async function getStaticPaths() {
-  return (await getPages()).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  const pages = (await getPages()).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  const taken = new Set(pages.map((x) => x.params.slug));
+  const articles = (await getArticles()).filter((a) => !taken.has(a.slug)).map((a) => ({ params: { slug: a.slug }, props: { a } }));
+  return [...pages, ...articles];
 }
-const { p } = Astro.props;
-const longest = Math.max(...p.title.split(' ').map((w) => w.length));
+const { p, a } = Astro.props;
+const longest = p ? Math.max(...p.title.split(' ').map((w) => w.length)) : 0;
+const url = a ? `https://hash-slash.com/${a.slug}/` : '';
+const articleLd = a && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article', headline: a.title, description: a.description, url, mainEntityOfPage: url,
+      datePublished: a.published, dateModified: a.modified,
+      author: { '@type': 'Organization', name: 'HashSlash', url: 'https://hash-slash.com/' },
+      publisher: { '@type': 'Organization', name: 'HashSlash', url: 'https://hash-slash.com/' }
+    },
+    {
+      '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hash-slash.com/' },
+        { '@type': 'ListItem', position: 2, name: a.title, item: url }
+      ]
+    }
+  ]
+};
 ---
-<Base title={`${p.title} | HashSlash`} description={p.excerpt || p.title} bodyClass="is-page">
-  <section class="hub-hero hub-hero--page">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <h1 class="display hub-hero__title" style={`--w:${longest}`}>
-      {p.title.split(' ').map((w) => <span class="line"><span class="line__in">{w}</span></span>)}
-    </h1>
-    {p.excerpt && <div class="hub-hero__meta"><p class="svc-hero__lede">{p.excerpt}</p></div>}
-  </section>
-  <section class="prose-wrap"><div class="prose" set:html={p.body} /></section>
-  <ContactCTA idx="Let's talk" line1="Got a" line2="project in mind?" loc={`page_${p.slug}`} />
-</Base>
+{a ? (
+  <Base title={`${a.title} | HashSlash`} description={a.description} bodyClass="is-page is-article">
+    <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
+    <ArticlePage a={a} />
+  </Base>
+) : (
+  <Base title={`${p.title} | HashSlash`} description={p.excerpt || p.title} bodyClass="is-page">
+    <section class="hub-hero hub-hero--page">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <h1 class="display hub-hero__title" style={`--w:${longest}`}>
+        {p.title.split(' ').map((w) => <span class="line"><span class="line__in">{w}</span></span>)}
+      </h1>
+      {p.excerpt && <div class="hub-hero__meta"><p class="svc-hero__lede">{p.excerpt}</p></div>}
+    </section>
+    <section class="prose-wrap"><div class="prose" set:html={p.body} /></section>
+    <ContactCTA idx="Let's talk" line1="Got a" line2="project in mind?" loc={`page_${p.slug}`} />
+  </Base>
+)}
 
 <script>
   import { initService } from '../scripts/service.js';

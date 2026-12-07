@@ -1,13 +1,13 @@
 /* XML sitemap, built from the same content the page routes use, so it never lists a page that wasn't built.
    Leaves out the 404 and /thank-you/ pages (both noindex). */
 import { disciplines } from '../data/services.js';
-import { getServices, getIndustries, getCaseStudies, getPages } from '../lib/content.js';
+import { getServices, getIndustries, getCaseStudies, getPages, getArticles } from '../lib/content.js';
 
 const SITE = 'https://hash-slash.com';
 const xmlEscape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function GET() {
-  const [services, industries, cases, pages] = await Promise.all([getServices(), getIndustries(), getCaseStudies(), getPages()]);
+  const [services, industries, cases, pages, articles] = await Promise.all([getServices(), getIndustries(), getCaseStudies(), getPages(), getArticles()]);
   const hubSlugs = new Set(disciplines.map((d) => d.slug));
   const paths = [
     '/',
@@ -17,6 +17,7 @@ export async function GET() {
     ...industries.map((i) => `/industries/${i.slug}/`),
     ...cases.map((c) => `/work/${c.slug}/`),
     ...pages.map((p) => `/${p.slug}/`),
+    ...articles.map((a) => `/${a.slug}/`),
     '/privacy-policy/',
     '/terms/'
   ];

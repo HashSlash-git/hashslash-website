@@ -140,6 +140,103 @@ export const getPages = () => once('pages', async () => {
     .map((p) => ({ slug: p.slug, title: text(p.title?.rendered), excerpt: text(p.excerpt?.rendered), body: clean(p.content?.rendered || '') }));
 });
 
+/* ---------- Articles: old WordPress posts, re-published at their original URLs ----------
+   Only slugs on the allow-list in src/data/articles.js are ever built (the WordPress install still holds hack spam).
+   The posts were built in Elementor, so the body is rebuilt from its text widgets: headings stay headings,
+   "•" lines become lists, and decorative icons, buttons and the old header/footer blocks are dropped. */
+const OLD_LINKS = {
+  'contact-us': '/#contact', 'talk-to-us': '/#contact', 'knowledge-hub': '/services/', 'tech-resources': '/services/',
+  'growth-service-page': '/services/growth/', marketing: '/services/marketing/', 'ai-agentic-development': '/services/ai-integrations/',
+  'privacy-policy-2': '/privacy-policy/', 'terms-conditions': '/terms/', 'post-corporate-digital-agency': '/'
+};
+function articleHref(href, known) {
+  let u;
+  try { u = new URL(href.replace(/&amp;/g, '&'), 'https://hash-slash.com'); } catch { return null; }
+  if (!/(^|\.)hash-slash\.com$/.test(u.hostname)) return null; // external links are dropped (the site was hacked once)
+  const slug = u.pathname.replace(/^\/+|\/+$/g, '');
+  if (!slug) return u.hash === '#contact' ? '/#contact' : '/';
+  if (OLD_LINKS[slug]) return OLD_LINKS[slug];
+  if (known.has(slug)) return `/${slug}/`;
+  if (/^(services|industries)(\/[a-z0-9-]+)?$/.test(slug)) return `/${slug}/`;
+  return null;
+}
+/** Inline HTML of one text widget -> safe inline HTML: links (re-pointed), bold and italics only. */
+function articleInline(html, known) {
+  let out = html.replace(/<br\s*\/?>/gi, '\n');
+  out = out.replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
+    let label = inner.replace(/<[^>]+>/g, '').replace(/[→➝]/g, '').trim();
+    if (!label || /^HashSlash#\/\.?$/i.test(label)) return '';
+    const to = articleHref(href, known);
+    if (to === '/#contact') {
+      // "Contact us : HashSlash", "contact us at #/.HashSlash." -> "Contact us"; brand spellings -> "HashSlash";
+      // the old site also linked whole sentences to the contact form: those become plain text.
+      if (/^contact\b/i.test(label)) label = `${label[0]}ontact us`;
+      else if (/^[#/.\s]*hash-?slash[#/.\s]*$/i.test(label)) label = 'HashSlash';
+      else if (!/^initiate launch$/i.test(label)) return label;
+    }
+    return to ? `\u0001a href="${to}"\u0002${label}\u0001/a\u0002` : label;
+  });
+  out = out.replace(/<(\/?)(strong|b|em|i)\b[^>]*>/gi, (_, c, t) => `\u0001${c}${/^(b|strong)$/i.test(t) ? 'strong' : 'em'}\u0002`);
+  out = out.replace(/<[^>]+>/g, '').replace(/\u0001/g, '<').replace(/\u0002/g, '>');
+  return out.replace(/[→➝]\s*$/gm, '').replace(/hash-?slash\s*#\/\.|#\/\.\s*hash-?slash|\bHash-Slash\b/gi, 'HashSlash').replace(/[ \t]+/g, ' ');
+}
+/** One text widget's lines -> paragraphs and "•" lists. Lines ending in ":" close their paragraph (they label a list). */
+function articleBlocks(inline) {
+  const out = []; let para = []; let list = [];
+  const flushP = () => { if (para.length) out.push(`<p>${para.join(' ')}</p>`); para = []; };
+  const flushL = () => { if (list.length) out.push(`<ul>${list.map((li) => `<li>${li}</li>`).join('')}</ul>`); list = []; };
+  for (const raw of inline.split('\n')) {
+    const [head, ...items] = raw.split('•').map((s) => s.trim());
+    if (head) { flushL(); para.push(head); if (/:$/.test(head) || items.length) flushP(); }
+    for (const it of items) if (it) { flushP(); list.push(it); }
+  }
+  flushP(); flushL();
+  return out.join('\n');
+}
+export function articleFromElementor(html, known) {
+  const widgets = html.split(/(?=<div class="elementor-element elementor-element-\w+ [^"]*elementor-widget )/).slice(1);
+  let started = false, lede = '';
+  const body = [];
+  for (const w of widgets) {
+    const cls = (w.match(/^<div class="([^"]+)"/) || [])[1] || '';
+    if (/elementor-hidden-desktop/.test(cls)) continue; // the mobile copy of a block shown on desktop
+    if (/data-widget_type="heading\.default"/.test(w) && started) break; // closing "Stop testing" banner and its buttons
+    const m = w.match(/<p class="text-([a-z0-9]+)[^"]*"[^>]*>([\s\S]*?)<\/p>/);
+    if (!m) continue; // icons, images, buttons, dividers
+    const [, kind, inner] = m;
+    if (!started) { if (kind === 'h1') started = true; continue; } // categories, date and title above the article
+    const text = articleInline(inner, known).trim();
+    if (!text) continue;
+    if (!lede && kind === 'p' && !body.length) { lede = text.replace(/\s*\n\s*/g, ' '); continue; }
+    if (kind === 'h1' || kind === 'h2' || kind === 'h3') {
+      const tag = kind === 'h3' ? 'h3' : 'h2', line = text.replace(/\s*\n\s*/g, ' ');
+      const prev = body[body.length - 1] || '';
+      // a heading split over two blocks ("The ROI behind" + "enterprise workflow automation") becomes one heading
+      if (prev.startsWith(`<${tag}>`)) body[body.length - 1] = prev.replace(`</${tag}>`, ` ${line}</${tag}>`);
+      else body.push(`<${tag}>${line}</${tag}>`);
+    } else body.push(articleBlocks(text));
+  }
+  return { lede, body: clean(body.join('\n')) };
+}
+
+export const getArticles = () => once('articles', async () => {
+  if (!usingWordPress) return [];
+  const { articles } = await import('../data/articles.js');
+  const allow = new Map(articles.map((a) => [a.slug, a]));
+  const known = new Set(allow.keys());
+  const posts = (await fetchAll('posts', '&_fields=slug,title,content,date,modified,yoast_head_json')).filter((p) => allow.has(p.slug));
+  const missing = articles.filter((a) => !posts.some((p) => p.slug === a.slug)).map((a) => a.slug);
+  if (missing.length) warn(`Allow-listed articles not found in WordPress: ${missing.join(', ')}`);
+  return posts.map((p) => {
+    const { lede, body } = articleFromElementor(p.content?.rendered || '', known);
+    const y = p.yoast_head_json || {};
+    return {
+      slug: p.slug, title: text(p.title?.rendered), description: text(y.description) || lede.replace(/<[^>]+>/g, '').slice(0, 155),
+      lede, body, published: p.date, modified: p.modified, services: allow.get(p.slug).services
+    };
+  }).filter((a) => a.body.length > 500);
+});
+
 /** Everything the shared layout needs (nav, footer, form). */
 export async function getSiteData() {
   const [services, industries] = await Promise.all([getServices(), getIndustries()]);
