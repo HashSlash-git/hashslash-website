@@ -220,21 +220,23 @@ export function articleFromElementor(html, known) {
 }
 
 export const getArticles = () => once('articles', async () => {
-  if (!usingWordPress) return [];
+  const { newArticles } = await import('../data/new-articles.js');
+  if (!usingWordPress) return newArticles;
   const { articles } = await import('../data/articles.js');
   const allow = new Map(articles.map((a) => [a.slug, a]));
   const known = new Set(allow.keys());
   const posts = (await fetchAll('posts', '&_fields=slug,title,content,date,modified,yoast_head_json')).filter((p) => allow.has(p.slug));
   const missing = articles.filter((a) => !posts.some((p) => p.slug === a.slug)).map((a) => a.slug);
   if (missing.length) warn(`Allow-listed articles not found in WordPress: ${missing.join(', ')}`);
-  return posts.map((p) => {
+  const imported = posts.map((p) => {
     const { lede, body } = articleFromElementor(p.content?.rendered || '', known);
     const y = p.yoast_head_json || {};
     return {
       slug: p.slug, title: text(p.title?.rendered).replace(/[\s:;,–—-]+$/, ''), description: text(y.description) || lede.replace(/<[^>]+>/g, '').slice(0, 155),
       lede, body, published: p.date, modified: p.modified, services: allow.get(p.slug).services, region: allow.get(p.slug).region
     };
-  }).filter((a) => a.body.length > 500);
+  }).filter((a) => a.body.length > 500 && !newArticles.some((n) => n.slug === a.slug));
+  return [...newArticles, ...imported];
 });
 
 /** Everything the shared layout needs (nav, footer, form). */

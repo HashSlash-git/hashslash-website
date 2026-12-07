@@ -29,6 +29,7 @@ export const regions = [
   {
     slug: 'uae',
     name: 'UAE',
+    inName: 'the UAE',
     crumb: 'UAE & GCC',
     title: 'Digital Marketing Agency for Dubai & UAE Brands | HashSlash',
     description: 'Meta and Google Ads, SEO, Shopify and AI automation for UAE and GCC brands, run by a senior team on Gulf working hours. Book a free growth call this week.',

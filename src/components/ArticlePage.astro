@@ -21,7 +21,7 @@ const lines = a.title.split(' ').reduce((acc, w) => {
 // Mid-article call to action, placed before the middle section heading.
 const cta = `<aside class="art-cta"><p class="art-cta__t">Want this working for your business?</p>`
   + `<p class="art-cta__d">${main ? `Start with a ${main.audit}. ` : ''}We'll show you what to fix first. No obligation.</p>`
-  + (region ? `<p class="art-cta__d">Based in ${region.name}? <a href="${regionPath(region.slug)}" data-track="cta_click" data-cta="article_region_${region.slug}" data-loc="article_mid">Meet your ${region.name} growth team</a>.</p>` : '')
+  + (region ? `<p class="art-cta__d">Based in ${region.inName ?? region.name}? <a href="${regionPath(region.slug)}" data-track="cta_click" data-cta="article_region_${region.slug}" data-loc="article_mid">Meet your ${region.name} growth team</a>.</p>` : '')
   + `<a class="btn btn--lime" href="#contact" data-track="cta_click" data-cta="article_mid_${a.slug}" data-loc="article_mid">Talk to us <span class="arr">&rarr;</span></a></aside>`;
 const parts = ((a.lede ? `<p>${a.lede}</p>\n` : '') + a.body).split(/(?=<h2>)/);
 const at = Math.max(1, Math.floor(parts.length / 2));

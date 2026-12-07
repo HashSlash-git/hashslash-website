@@ -34,7 +34,7 @@ const articleLd = a && {
 };
 ---
 {a ? (
-  <Base title={`${a.title} | HashSlash`} description={a.description} bodyClass="is-page is-article">
+  <Base title={a.seoTitle ?? `${a.title} | HashSlash`} description={a.description} bodyClass="is-page is-article">
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
     <ArticlePage a={a} />
   </Base>
