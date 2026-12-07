@@ -231,7 +231,7 @@ export const getArticles = () => once('articles', async () => {
     const { lede, body } = articleFromElementor(p.content?.rendered || '', known);
     const y = p.yoast_head_json || {};
     return {
-      slug: p.slug, title: text(p.title?.rendered), description: text(y.description) || lede.replace(/<[^>]+>/g, '').slice(0, 155),
+      slug: p.slug, title: text(p.title?.rendered).replace(/[\s:;,–—-]+$/, ''), description: text(y.description) || lede.replace(/<[^>]+>/g, '').slice(0, 155),
       lede, body, published: p.date, modified: p.modified, services: allow.get(p.slug).services
     };
   }).filter((a) => a.body.length > 500);

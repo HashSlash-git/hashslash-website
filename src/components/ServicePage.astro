@@ -3,9 +3,14 @@ import ContactCTA from './ContactCTA.astro';
 import Moment from './Moment.astro';
 import Calc from './Calc.astro';
 import { getDiscipline } from '../data/services.js';
-import { getServices, getCaseStudies } from '../lib/content.js';
+import { getServices, getCaseStudies, getArticles } from '../lib/content.js';
 
 const { s } = Astro.props;
+// Articles about this service: ones where it is the main offer first, at most eight.
+const reads = (await getArticles())
+  .filter((a) => a.services.includes(s.slug))
+  .sort((a, b) => a.services.indexOf(s.slug) - b.services.indexOf(s.slug))
+  .slice(0, 8);
 const d = getDiscipline(s.d);
 const all = await getServices();
 const pairs = s.pairs.map((slug) => all.find((x) => x.slug === slug)).filter(Boolean);
@@ -158,6 +163,21 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
   )}
 </section>
 
+<!-- RELATED READING (internal links to the articles about this service) -->
+{reads.length > 0 && <section class="faq reads" aria-labelledby="reads-h">
+  <header class="sec-head">
+    <h2 class="sec-head__title display reveal" id="reads-h">Before you<br /><span class="outline">decide.</span></h2>
+  </header>
+  <ul class="reads__list">
+    {reads.map((a) => (
+      <li><a class="reads__item" href={`/${a.slug}/`} data-track="cta_click" data-cta={`read_${a.slug}`} data-loc={`service_reads_${s.slug}`}>
+        <span class="reads__t">{a.title}</span>
+        <span class="mono lime reads__go">Read &rarr;</span>
+      </a></li>
+    ))}
+  </ul>
+</section>}
+
 <!-- FAQ -->
 {s.faqs.length > 0 && <section class="faq" aria-labelledby="sfaq-h">
   <header class="sec-head">
@@ -169,3 +189,11 @@ const longest = Math.max(...words.map((w) => w.length)); // drives hero font-siz
 </section>}
 
 <ContactCTA idx="Free audit" line1="Start with" line2="a free audit." sub={`Start with a ${s.audit}. You'll get a clear list of what's working, what's leaking and what we'd do first. No obligation.`} preselect={s.formValue} loc={`service_${s.slug}`} />
+
+<style is:global>
+  .reads__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .reads__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); transition: color .3s; }
+  .reads__t { font-weight: 600; font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.35; }
+  .reads__item:hover .reads__t, .reads__item:focus-visible .reads__t { color: var(--lime); }
+  .reads__go { white-space: nowrap; }
+</style>
