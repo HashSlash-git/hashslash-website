@@ -122,5 +122,132 @@ export const newArticles = [
 <h2>How we run real estate campaigns for UAE brands</h2>
 <p>Our team works from Bengaluru, 1.5 hours ahead of the UAE, so our working day covers yours (<a href="/digital-marketing-agency-uae/">how we work with UAE and GCC brands</a>). We build the campaign, the landing page, the WhatsApp follow-up and the <a href="/services/crm-marketing-automation/">CRM feedback loop</a> as one system, so Meta learns who your buyers are. See our <a href="/industries/real-estate/">real estate playbook</a>.</p>
 <p><strong>Get a free Meta Ads account audit:</strong> we'll show you where your lead quality is leaking and what we'd change first.</p>`
+  },
+  {
+    slug: 'email-flows-d2c-india',
+    title: 'Email Marketing for D2C Brands in India: 5 Flows That Pay',
+    seoTitle: 'Email Marketing for D2C Brands in India: 5 Flows That Pay',
+    description: 'The five automated email flows every Indian D2C store needs, what each one should say, and how to set them up in Klaviyo. Get a free email flow audit.',
+    published: '2026-12-07T12:00:00', modified: '2026-12-07T12:00:00',
+    services: ['email-marketing', 'retention', 'shopify-ecommerce'],
+    region: 'bengaluru',
+    lede: 'Most Indian D2C brands spend almost all their energy on Meta and Google, then let customers leave after the first order. Email is the channel you own: no auction and no rising CPMs, and it keeps selling while you sleep. Campaigns help, but the real money is in automated flows: messages that go out on their own when a customer does (or doesn\'t do) something. These are the five flows we\'d set up first in any store.',
+    body: `
+<h2>1. Welcome flow</h2>
+<p>This goes to anyone who joins your list, for example through a pop-up offer. It's the moment of highest interest, so use it.</p>
+<ul>
+<li><strong>Email 1 (immediately):</strong> deliver the promised offer and say what makes the brand different.</li>
+<li><strong>Email 2 (day 2):</strong> your best-sellers and why people buy them.</li>
+<li><strong>Email 3 (day 4):</strong> reviews and social proof, plus a reminder that the offer expires.</li>
+</ul>
+<h2>2. Abandoned checkout flow</h2>
+<p>This goes to shoppers who started checkout and left. It's usually the highest-earning flow in any store.</p>
+<ul>
+<li><strong>Email 1 (about 1 hour):</strong> a plain reminder with the cart and a direct link back.</li>
+<li><strong>Email 2 (about 24 hours):</strong> answer the likely objection, such as delivery time, returns or cash on delivery.</li>
+<li><strong>Email 3 (about 48 hours):</strong> an incentive, only if your margins allow it.</li>
+</ul>
+<p>In India, pair this with a WhatsApp reminder where the customer has opted in. Many shoppers see WhatsApp long before email.</p>
+<h2>3. Browse abandonment flow</h2>
+<p>This goes to known subscribers who viewed a product but didn't add it to the cart. Keep it light: one or two emails showing the product they looked at and a few similar ones.</p>
+<h2>4. Post-purchase flow</h2>
+<p>This goes to every new customer.</p>
+<ul>
+<li>Order confirmation and what happens next. For cash-on-delivery orders, confirm the order and the address to cut returns to origin.</li>
+<li>How to use the product, to get value from it sooner.</li>
+<li>A review request once the product has arrived.</li>
+<li>A cross-sell based on what they bought.</li>
+</ul>
+<h2>5. Win-back flow</h2>
+<p>This goes to customers who haven't bought in a while. Set the timing from your own repeat-purchase cycle, not a template. Remind them what they liked, show what's new, and only then try an offer. Our <a href="/services/retention/">retention</a> work builds on exactly this.</p>
+<h2>Set-up checklist</h2>
+<ul>
+<li><a href="/services/shopify-ecommerce/">Shopify</a> connected to Klaviyo, with events (viewed product, started checkout, placed order) flowing correctly.</li>
+<li>A sign-up form with a clear reason to join.</li>
+<li>Your sending domain authenticated (SPF, DKIM, DMARC) so emails land in the inbox, not spam.</li>
+<li>Flows split by customer type where it matters, such as first-time buyers vs repeat buyers.</li>
+<li>Revenue per recipient tracked for every flow, so you know what to improve.</li>
+</ul>
+<h2>How we run email at HashSlash</h2>
+<p>We set up and write your <a href="/services/email-marketing/">email flows</a>, connect them to Shopify and WhatsApp, and report revenue by flow every month. Because we also run your ads, the people you pay to acquire get followed up properly.</p>
+<p><strong>Get a free email flow audit:</strong> we'll check which of these flows you have, what's missing and where revenue is leaking.</p>`
+  },
+  {
+    slug: 'website-maintenance-checklist',
+    title: 'Website Maintenance Checklist: What to Check Every Month',
+    seoTitle: 'Website Maintenance Checklist: What to Check Every Month',
+    description: 'A monthly website maintenance checklist for speed, security, backups, forms and tracking, so nothing breaks quietly. Get a free speed and security scan.',
+    published: '2026-12-07T12:00:00', modified: '2026-12-07T12:00:00',
+    services: ['maintenance-performance', 'wordpress-development', 'tracking-analytics'],
+    lede: 'Websites rarely break loudly. They break quietly: a plugin update stops the contact form, a tracking tag disappears, the site slows down a little every month. Nobody notices until leads dry up. A short routine check catches all of it.',
+    body: `
+<h2>Every week</h2>
+<ul>
+<li><strong>Submit your own contact form</strong> and check the lead arrives where it should (inbox, CRM, WhatsApp).</li>
+<li><strong>Check uptime alerts</strong> and fix anything that went down.</li>
+<li><strong>Glance at enquiries</strong> in GA4. A sudden drop is usually a broken form or tag, not a bad week.</li>
+</ul>
+<h2>Every month</h2>
+<ul>
+<li><strong>Updates:</strong> apply core, theme and plugin updates on a staging copy first, then live.</li>
+<li><strong>Backups:</strong> confirm automatic backups ran, are stored off the server, and actually restore.</li>
+<li><strong>Speed:</strong> test your key pages in PageSpeed Insights on mobile and fix anything that slipped (new large images, extra scripts).</li>
+<li><strong>Security:</strong> remove unused plugins and users, check for malware and unknown admin accounts, and confirm the SSL certificate is valid.</li>
+<li><strong>Tracking:</strong> check that GA4, Meta Pixel and Google Ads conversions still fire on forms, calls and WhatsApp clicks. See <a href="/services/tracking-analytics/">conversion tracking</a>.</li>
+<li><strong>Search Console:</strong> look for new errors, pages dropping out of the index, or spam pages you didn't create.</li>
+<li><strong>Broken links:</strong> fix 404s and add redirects for any URL you changed.</li>
+</ul>
+<h2>Every quarter</h2>
+<ul>
+<li>Review the plugins or apps you pay for and drop the ones you don't use.</li>
+<li>Re-check Core Web Vitals across templates, not just the homepage.</li>
+<li>Update the content on your top pages: prices, offers, team, screenshots.</li>
+<li>Check accessibility basics: contrast, alt text, keyboard navigation.</li>
+</ul>
+<h2>Warning signs you need help now</h2>
+<ul>
+<li>The site has been hacked before, or Google shows pages you didn't create.</li>
+<li>Updates haven't been applied in months because "something might break".</li>
+<li>Nobody knows where the backups are.</li>
+<li>Leads have dropped and nobody can say why.</li>
+</ul>
+<h2>How we look after websites at HashSlash</h2>
+<p>We run this checklist for you: monitored uptime, tested backups, staged updates, speed fixes and tracking checks, with a short monthly report. See <a href="/services/maintenance-performance/">website maintenance and performance</a>, or <a href="/services/wordpress-development/">WordPress support</a> if that's what your site runs on. If something breaks, we've usually fixed it before you notice.</p>
+<p><strong>Get a free speed and security scan:</strong> we'll check your site's speed, security and tracking and send you a prioritised fix list.</p>`
+  },
+  {
+    slug: 'app-development-cost-factors',
+    title: 'How Much Does an App Cost to Build? 7 Factors That Decide',
+    seoTitle: 'How Much Does an App Cost to Build? 7 Factors That Decide',
+    description: 'The seven things that set what an iOS or Android app costs to build, so you can scope it before you ask for quotes. Book a free app scoping session.',
+    published: '2026-12-07T12:00:00', modified: '2026-12-07T12:00:00',
+    services: ['mobile-apps', 'ui-ux-design', 'custom-websites'],
+    region: 'bengaluru',
+    lede: 'Ask five agencies what an app costs and you\'ll get five very different numbers. That\'s not because someone is lying. It\'s because "an app" can mean a simple booking tool or a full marketplace. The price is set by a handful of decisions, and once you know them you can scope your app before you ask anyone for a quote.',
+    body: `
+<h2>1. Platforms</h2>
+<p>iOS, Android or both? A cross-platform build (one codebase for both) usually costs much less than two separate native apps, and suits most business apps. Fully native development makes sense for heavy graphics, deep device features or very high performance.</p>
+<h2>2. Features and screens</h2>
+<p>This is the biggest driver. Logins, profiles, search, chat, payments, bookings, notifications: each one adds design, build and testing time. List every feature, then mark each one "must have at launch" or "later".</p>
+<h2>3. Backend and admin panel</h2>
+<p>Most apps need a server, a database and an admin panel your team uses to manage users, content and orders. That's often as much work as the app itself, and it's easy to forget in early estimates.</p>
+<h2>4. Integrations</h2>
+<p>Payments (UPI, cards, Razorpay, Stripe), maps, SMS and WhatsApp, your CRM or ERP. Every integration adds work, and some add ongoing fees.</p>
+<h2>5. Design depth</h2>
+<p>A clean, standard interface costs less than a custom, animated, branded one. Either way, good <a href="/services/ui-ux-design/">UX design</a> up front saves expensive rebuilds later.</p>
+<h2>6. Security and data</h2>
+<p>Health, finance and children's data need extra security, audits and compliance work. So does anything that stores payment details.</p>
+<h2>7. Launch and running costs</h2>
+<p>App store accounts, hosting, monitoring, and updates for every new iOS and Android version. Budget for maintenance from day one, not as a surprise in year two.</p>
+<h2>How to keep the cost down</h2>
+<ul>
+<li><strong>Launch an MVP:</strong> the smallest version that solves the core problem, then add features people actually ask for.</li>
+<li><strong>Go cross-platform</strong> unless you have a clear reason not to.</li>
+<li><strong>Consider a <a href="/services/custom-websites/">web app</a> first</strong> if your users don't need offline use or device features.</li>
+<li><strong>Write a one-page brief:</strong> who it's for, the 5–10 must-have features, integrations and deadline. It makes quotes comparable.</li>
+</ul>
+<h2>How we build apps at HashSlash</h2>
+<p>Our Bengaluru team designs and builds cross-platform iOS and Android <a href="/services/mobile-apps/">mobile apps</a>, with the backend, admin panel and analytics included. We start every project with a scoping session, so you know what you're building and why before any code is written.</p>
+<p><strong>Book a free app scoping session:</strong> bring your idea and we'll help you turn it into a clear feature list and a build plan.</p>`
   }
 ];
