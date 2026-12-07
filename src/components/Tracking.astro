@@ -1,9 +1,10 @@
 ---
 const PIXEL_ID = '1152021977755239';
 const CLARITY_ID = 'zmpjx288em';
+const GA4_ID = 'G-Z0LKNNHDGQ';
 ---
-<script is:inline define:vars={{ PIXEL_ID, CLARITY_ID }}>
-  /* Meta Pixel and Microsoft Clarity. Calls queue at once; their files are only fetched after the
+<script is:inline define:vars={{ PIXEL_ID, CLARITY_ID, GA4_ID }}>
+  /* GA4, Meta Pixel and Microsoft Clarity. Calls queue at once; their files are only fetched after the
      page has loaded (or on the first interaction), so they never delay rendering. */
   (function () {
     if (window.fbq || !/(^|\.)hash-slash\.com$/.test(location.hostname)) return; // local previews stay out of the data
@@ -12,6 +13,11 @@ const CLARITY_ID = 'zmpjx288em';
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     n('init', PIXEL_ID);
     n('track', 'PageView');
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA4_ID);
 
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
 
@@ -25,6 +31,7 @@ const CLARITY_ID = 'zmpjx288em';
     function load() {
       if (done) return;
       done = true;
+      add('https://www.googletagmanager.com/gtag/js?id=' + GA4_ID);
       add('https://connect.facebook.net/en_US/fbevents.js');
       add('https://www.clarity.ms/tag/' + CLARITY_ID);
     }

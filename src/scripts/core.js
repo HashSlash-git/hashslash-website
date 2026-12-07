@@ -27,6 +27,7 @@ export function track(name, params = {}) {
   const event_id = `${name}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: name, event_id, page_path: location.pathname, ...params });
+  if (typeof window.gtag === 'function') window.gtag('event', name, { event_id, ...params });
   if (typeof window.fbq === 'function' && META_MAP[name]) window.fbq('track', META_MAP[name], params, { eventID: event_id });
   return event_id;
 }
