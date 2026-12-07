@@ -249,5 +249,142 @@ export const newArticles = [
 <h2>How we build apps at HashSlash</h2>
 <p>Our Bengaluru team designs and builds cross-platform iOS and Android <a href="/services/mobile-apps/">mobile apps</a>, with the backend, admin panel and analytics included. We start every project with a scoping session, so you know what you're building and why before any code is written.</p>
 <p><strong>Book a free app scoping session:</strong> bring your idea and we'll help you turn it into a clear feature list and a build plan.</p>`
+  },
+  {
+    slug: 'ux-audit-checklist',
+    title: 'UX Audit Checklist: 15 Fixes That Lift Conversion',
+    seoTitle: 'UX Audit Checklist: 15 Fixes That Lift Conversion',
+    description: 'A 15-point UX audit checklist for websites and apps: navigation, forms, mobile, speed, trust and checkout. Find what\'s losing customers. Get a free UX review.',
+    published: '2026-12-07T14:00:00', modified: '2026-12-07T14:00:00',
+    services: ['ui-ux-design', 'conversion-rate-optimisation', 'custom-websites'],
+    lede: 'Most websites don\'t lose customers because of one big problem. They lose them to a dozen small frictions: a menu that hides the thing people came for, a form that asks too much, a button that\'s hard to tap on a phone. Each one costs a few percent. Together they cost a lot. Run through these 15 checks on your own site with your phone in hand.',
+    body: `
+<h2>First impression</h2>
+<ol>
+<li><strong>Can a stranger tell what you do in five seconds?</strong> The headline should say what you offer and who it's for, not a slogan.</li>
+<li><strong>Is there one obvious next step?</strong> One primary button above the fold, worded as an outcome ("Get a free quote"), not "Submit".</li>
+<li><strong>Does it load fast on mobile?</strong> If key pages take more than a few seconds on a mid-range phone, many visitors leave before they see anything.</li>
+</ol>
+<h2>Navigation</h2>
+<ol start="4">
+<li><strong>Are menu labels in your customers' words?</strong> "Services" beats "Solutions". Name things the way people search for them.</li>
+<li><strong>Can people reach any key page in two taps?</strong> If they have to hunt, they won't.</li>
+<li><strong>Does search work</strong> (for stores and large sites), including typos and synonyms?</li>
+</ol>
+<h2>Forms</h2>
+<ol start="7">
+<li><strong>Do you ask only what you need?</strong> Every extra field lowers completion. Name, phone or email and one qualifying question is often enough.</li>
+<li><strong>Are errors clear and kind?</strong> Say what's wrong next to the field, and never wipe what someone already typed.</li>
+<li><strong>Is there an alternative?</strong> WhatsApp or a call button for people who won't fill in forms.</li>
+</ol>
+<h2>Mobile</h2>
+<ol start="10">
+<li><strong>Are buttons big enough to tap</strong> and spaced so people don't hit the wrong one?</li>
+<li><strong>Is the main action reachable with a thumb,</strong> for example a sticky call-to-action bar on long pages?</li>
+</ol>
+<h2>Trust</h2>
+<ol start="12">
+<li><strong>Is there proof near the ask?</strong> Client logos, reviews or results next to the form, not buried on another page.</li>
+<li><strong>Are prices, timelines or next steps clear?</strong> Uncertainty stops people more than cost does.</li>
+</ol>
+<h2>Checkout and conversion</h2>
+<ol start="14">
+<li><strong>Can people buy as guests,</strong> with the payment methods they expect (UPI and cash on delivery in India, cards and Apple Pay in the UAE)?</li>
+<li><strong>Do you track every step?</strong> Without funnel data in GA4 you're guessing where people drop off.</li>
+</ol>
+<h2>How to run the audit</h2>
+<p>Do it on a real phone, not a desktop browser. Watch two or three people who've never seen the site try to complete one task, without helping them. Then check GA4 for the pages with the highest exits. The overlap between what you saw and what the data shows is your fix list. Our <a href="/services/conversion-rate-optimisation/">conversion rate optimisation</a> work starts exactly here.</p>
+<h2>How we run UX reviews at HashSlash</h2>
+<p>We review your site or app against this checklist and your analytics, record the friction points, and give you a prioritised list of fixes ranked by likely impact and effort. If you want, our <a href="/services/ui-ux-design/">UI/UX design</a> team designs and builds them too.</p>
+<p><strong>Get a free UX review:</strong> we'll go through your key pages and send you the fixes we'd make first.</p>`
+  },
+  {
+    slug: 'google-ads-uae-guide',
+    title: 'Google Ads for UAE Businesses: How to Set Up Campaigns',
+    seoTitle: 'Google Ads for UAE Businesses: How to Set Up Campaigns',
+    description: 'How to set up Google Ads for a UAE or GCC business: targeting, languages, budgets, tracking and the mistakes that waste spend. Get a free wasted-spend audit.',
+    published: '2026-12-07T14:00:00', modified: '2026-12-07T14:00:00',
+    services: ['google-ads', 'tracking-analytics', 'funnels-lead-generation'],
+    region: 'uae',
+    lede: 'Google Ads is the fastest way to reach UAE customers who are already searching for what you sell. It\'s also one of the fastest ways to burn money, because default settings are built to spend your budget, not to protect it. This is how we\'d set up an account for a UAE or GCC business.',
+    body: `
+<h2>1. Get location targeting right</h2>
+<ul>
+<li>Target "people in or regularly in" your locations, not "people interested in" them. Otherwise you pay for clicks from people who will never visit or buy.</li>
+<li>Split campaigns by emirate or country if your offer, prices or delivery differ. Dubai, Abu Dhabi and Saudi Arabia rarely perform the same.</li>
+<li>If you sell to people abroad, such as overseas property buyers, run separate campaigns for those countries.</li>
+</ul>
+<h2>2. Decide on languages</h2>
+<p>The UAE searches in English and Arabic. Set campaign languages to match the people you want, and decide whether to run Arabic keywords with Arabic ads and landing pages. Never send Arabic searches to an English-only page.</p>
+<h2>3. Start with high-intent search</h2>
+<ul>
+<li>Begin with keywords that show buying intent: the service plus "price", "near me", "company" or "in Dubai".</li>
+<li>Use phrase and exact match while you learn, and check the search terms report every week.</li>
+<li>Add negative keywords early: jobs, salary, free, course, and competitors you don't want to pay for.</li>
+</ul>
+<h2>4. Schedule for the UAE week</h2>
+<p>The UAE weekend is Saturday and Sunday. Check when your leads actually convert and adjust bids or schedules, rather than assuming a standard week.</p>
+<h2>5. Track real conversions</h2>
+<p>Track forms, calls and WhatsApp clicks as conversions, and import qualified leads or sales from your CRM if you can. Smart bidding is only as smart as the data you feed it. See <a href="/services/tracking-analytics/">conversion tracking</a>.</p>
+<h2>6. Match the landing page to the search</h2>
+<p>Someone searching "villa renovation Dubai" should land on a villa renovation page, not your homepage. Relevant pages raise Quality Score and lower cost per click. We build these as part of our <a href="/services/funnels-lead-generation/">funnels and lead generation</a> work.</p>
+<h2>Mistakes that waste spend</h2>
+<ul>
+<li>Broad match on a new account with no conversion data.</li>
+<li>Performance Max with no brand exclusions, so it takes credit for people already searching your name.</li>
+<li>Display Network switched on inside search campaigns.</li>
+<li>No negative keyword list.</li>
+<li>Judging results on clicks instead of leads and sales.</li>
+</ul>
+<h2>How we run Google Ads for UAE businesses</h2>
+<p>Our team works from Bengaluru, 1.5 hours ahead of the UAE, so our working day covers yours (<a href="/digital-marketing-agency-uae/">how we work with UAE and GCC brands</a>). We build the <a href="/services/google-ads/">Google Ads campaigns</a>, the tracking and the landing pages as one system and report on leads and revenue.</p>
+<p><strong>Get a free Google Ads wasted-spend audit:</strong> we'll show you where your budget is leaking and what we'd change first.</p>`
+  },
+  {
+    slug: 'seo-for-dubai-businesses',
+    title: 'SEO for Dubai Businesses: Rank on Google and in AI Answers',
+    seoTitle: 'SEO for Dubai Businesses: Rank on Google and in AI Answers',
+    description: 'How a Dubai or UAE business ranks on Google and gets cited in ChatGPT and Gemini answers: local SEO, content, technical fixes. Get a free SEO quick-scan.',
+    published: '2026-12-07T14:00:00', modified: '2026-12-07T14:00:00',
+    services: ['seo', 'chatgpt-ads'],
+    region: 'uae',
+    lede: 'In Dubai, the businesses that win search aren\'t always the biggest. They\'re the ones Google understands best: clear pages for each service and area, a properly set-up Business Profile, a fast site and reviews that keep coming. More and more buyers also ask ChatGPT or Gemini for recommendations first, so you need to show up there too.',
+    body: `
+<h2>1. Local SEO foundations</h2>
+<ul>
+<li><strong>Google Business Profile:</strong> if you have a physical location in the UAE, claim and verify it, choose the right primary category, add photos and services, and keep hours accurate.</li>
+<li><strong>Reviews:</strong> ask every happy customer, reply to every review, and make it easy with a direct link.</li>
+<li><strong>Consistent details:</strong> the same business name, address and phone number on your site, your profile and every directory you're listed in.</li>
+</ul>
+<h2>2. Pages for how people search</h2>
+<ul>
+<li>One page per service, not one page listing everything.</li>
+<li>Area pages only where you genuinely serve the area and have something specific to say (projects, timings, coverage), not copies with the area name swapped.</li>
+<li>English and Arabic versions if your customers search in both, with proper hreflang tags.</li>
+</ul>
+<h2>3. Technical health</h2>
+<ul>
+<li>Fast on mobile, with Core Web Vitals passing.</li>
+<li>Clean URLs, a sitemap and no broken pages.</li>
+<li>Structured data for your business, services and FAQs, so search engines and AI tools can read who you are.</li>
+</ul>
+<h2>4. Content that answers buying questions</h2>
+<p>Write for the questions people ask just before they hire: costs, timelines, how to choose, what's included, comparisons. Every page should end with a clear next step.</p>
+<h2>5. Getting cited in AI answers</h2>
+<p>ChatGPT, Gemini and Perplexity tend to recommend businesses that are clearly described across the web. That means:</p>
+<ul>
+<li>Clear, factual pages stating what you do, where and for whom.</li>
+<li>Mentions on reputable UAE directories, industry sites and media.</li>
+<li>Consistent reviews across platforms.</li>
+<li>Pages that answer questions directly, in plain language.</li>
+</ul>
+<p>More on this in <a href="/services/chatgpt-ads/">ChatGPT ads and AI visibility</a>.</p>
+<h2>6. Links from the UAE web</h2>
+<p>Links from UAE business directories, chambers and associations, local media, partners and suppliers tell Google you're a real local business. Quality beats volume.</p>
+<h2>How long it takes</h2>
+<p>Technical fixes and Business Profile work can show results within weeks. Competitive service keywords in Dubai usually take months of steady content and links. Anyone promising page one in a fortnight is selling something else.</p>
+<h2>How we run SEO for UAE businesses</h2>
+<p>We handle technical <a href="/services/seo/">SEO</a>, content, local SEO and AI visibility as one programme, with monthly reporting on rankings, traffic and enquiries. Our team works from Bengaluru on UAE hours (<a href="/digital-marketing-agency-uae/">how we work with UAE and GCC brands</a>).</p>
+<p><strong>Get a free SEO quick-scan:</strong> we'll check your site, Business Profile and AI visibility and send you the fixes we'd make first.</p>`
   }
 ];
