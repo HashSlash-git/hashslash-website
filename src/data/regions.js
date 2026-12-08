@@ -53,4 +53,7 @@ export const regions = [
   }
 ];
 
+/* Google Business Profile (Bengaluru office). Used in schema sameAs, the Bengaluru page and the footer. */
+export const GBP_URL = 'https://share.google/m0bVpf0S2AEiaf3cB';
+
 export const regionPath = (slug) => `/digital-marketing-agency-${slug}/`;

@@ -3,8 +3,8 @@
 // Content lives in src/data/regions.js; layout reuses the industry page classes.
 import Base from '../layouts/Base.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { regions, regionPath } from '../data/regions.js';
-import { getServices, getIndustries } from '../lib/content.js';
+import { regions, regionPath, GBP_URL } from '../data/regions.js';
+import { getServices, getIndustries, getArticles } from '../lib/content.js';
 import work from '../data/selected-work.json';
 
 export function getStaticPaths() {
@@ -15,6 +15,7 @@ const [allServices, allIndustries] = await Promise.all([getServices(), getIndust
 const recs = r.services.map((slug) => allServices.find((s) => s.slug === slug)).filter(Boolean);
 const inds = r.industries.map((slug) => allIndustries.find((i) => i.slug === slug)).filter(Boolean);
 const brands = work.slice(0, 8).map((b) => b.name);
+const guides = (await getArticles()).filter((a) => a.region === r.slug);
 const longest = Math.max(...r.h1.flatMap((l) => l.split(' ')).map((w) => w.length));
 const site = Astro.site?.toString().replace(/\/$/, '') || '';
 const url = site + regionPath(r.slug);
@@ -25,7 +26,7 @@ const ld = {
       '@type': 'ProfessionalService', '@id': `${site}/#business`, name: 'HashSlash', url: site + '/',
       telephone: '+91 72591 90306', email: 'sales@hash-slash.com',
       address: { '@type': 'PostalAddress', streetAddress: '5th Cross, 434-D, Swami Vivekananda Road, HBR Layout 2nd Block, Stage 1', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560043', addressCountry: 'IN' },
-      areaServed: r.areaServed
+      areaServed: r.areaServed, sameAs: [GBP_URL]
     },
     { '@type': 'FAQPage', mainEntity: r.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -91,11 +92,31 @@ const ld = {
     <header class="svc-block__head">
       <span class="mono lime">How we work</span>
       <h2 class="display svc-block__title" id="rh-h">One team, no hand-offs</h2>
+      {r.slug === 'bengaluru' && <p class="muted region-map">Our office is in HBR Layout. <a href={GBP_URL} target="_blank" rel="noopener" data-track="cta_click" data-cta="google_maps" data-loc="region_bengaluru">Find us on Google Maps &rarr;</a></p>}
     </header>
     <div class="region-how">
       {r.how.map(([t, d]) => <div class="region-how__item reveal"><h3 class="region-how__t">{t}</h3><p class="muted">{d}</p></div>)}
     </div>
   </section>
+
+  {guides.length > 0 && (
+    <section class="svc-block" aria-labelledby="rg-h">
+      <header class="svc-block__head">
+        <span class="mono lime">Guides</span>
+        <h2 class="display svc-block__title" id="rg-h">Guides for {r.name} businesses</h2>
+        <p class="muted">Practical answers to the questions we hear most from businesses here.</p>
+      </header>
+      <div class="svc-list">
+        {guides.map((a) => (
+          <a class="svc-row reveal" href={`/${a.slug}/`} data-track="cta_click" data-cta={`region_guide_${a.slug}`} data-loc={`region_${r.slug}`}>
+            <span class="display svc-row__name region-guide__t">{a.title}</span>
+            <span class="svc-row__t">{a.description}</span>
+            <span class="svc-row__go" aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="faq" aria-labelledby="rfaq-h">
     <header class="sec-head"><h2 class="sec-head__title display reveal" id="rfaq-h">Straight<br /><span class="outline">answers.</span></h2></header>
@@ -109,6 +130,8 @@ const ld = {
   .region-hero > .crumbs { position: relative; top: auto; left: auto; }
   .region-how { padding: 0 var(--gutter) clamp(60px, 10vh, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 28px); }
   .region-how__item { padding: clamp(20px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); }
+  .region-map a { color: var(--lime); text-decoration: none; }
+  .region-guide__t { font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
   .region-how__t { font-family: var(--f-display); font-stretch: 112%; text-transform: uppercase; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.1; margin-bottom: .6em; }
 </style>
 

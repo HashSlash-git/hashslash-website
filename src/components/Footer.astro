@@ -1,7 +1,7 @@
 ---
 import { disciplines } from '../data/services.js';
 import { getServices, getCaseStudies } from '../lib/content.js';
-import { regions, regionPath } from '../data/regions.js';
+import { regions, regionPath, GBP_URL } from '../data/regions.js';
 const services = await getServices();
 const servicesIn = (d) => services.filter((s) => s.d === d);
 const hasWork = (await getCaseStudies()).length > 0;
@@ -24,6 +24,7 @@ const year = new Date().getFullYear();
       <a href="tel:+917259190306" data-track="call_click" data-loc="footer">+91 72591 90306</a>
       <a href="mailto:sales@hash-slash.com" data-email>sales@hash-slash.com</a>
       <a href="#" data-whatsapp data-track="whatsapp_click" data-loc="footer">WhatsApp</a>
+      <a href={GBP_URL} target="_blank" rel="noopener" data-track="cta_click" data-cta="google_maps" data-loc="footer">Google Maps</a>
       <p class="mono" style="margin-top:14px">Company</p>
       {hasWork && <a href="/#work">Work</a>}<a href="/#industries">Industries</a><a href="/#faq">FAQ</a>
       <p class="mono" style="margin-top:14px">Locations</p>
