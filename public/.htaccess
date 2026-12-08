@@ -32,8 +32,8 @@ RewriteRule ^ai-agentic-development/?$ https://hash-slash.com/services/ai-integr
 RewriteRule ^privacy-policy-2/?$ https://hash-slash.com/privacy-policy/ [R=301,L]
 RewriteRule ^terms-conditions/?$ https://hash-slash.com/terms/ [R=301,L]
 RewriteRule ^post-corporate-digital-agency/?$ https://hash-slash.com/ [R=301,L]
-# Old blog hubs: the target depends on whether a /blog/ section comes back, so they stay 404 for now.
-# RewriteRule ^(tech-resources|knowledge-hub)/?$ https://hash-slash.com/blog/ [R=301,L]
+# Old blog hubs: no blog index exists, so send them to the services overview.
+RewriteRule ^(tech-resources|knowledge-hub)/?$ https://hash-slash.com/services/ [R=301,L]
 
 # Spam pages planted during the 2026 hack: 410 Gone makes Google drop them faster than a 404.
 RewriteRule (casino|kazino|magicqa|freshbet|pinco|chicken-road) - [G,NC]
