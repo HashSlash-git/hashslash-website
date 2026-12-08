@@ -386,5 +386,164 @@ export const newArticles = [
 <h2>How we run SEO for UAE businesses</h2>
 <p>We handle technical <a href="/services/seo/">SEO</a>, content, local SEO and AI visibility as one programme, with monthly reporting on rankings, traffic and enquiries. Our team works from Bengaluru on UAE hours (<a href="/digital-marketing-agency-uae/">how we work with UAE and GCC brands</a>).</p>
 <p><strong>Get a free SEO quick-scan:</strong> we'll check your site, Business Profile and AI visibility and send you the fixes we'd make first.</p>`
+  },
+  {
+    slug: 'shopify-store-uae-launch-checklist',
+    title: 'Launching a Shopify Store in the UAE: The Checklist',
+    seoTitle: 'Launching a Shopify Store in the UAE: The Checklist',
+    description: 'Launching a Shopify store in the UAE? Payments, cash on delivery, VAT, shipping, addresses and tracking to sort before day one. Get a free Shopify CRO teardown.',
+    published: '2026-12-08T10:00:00', modified: '2026-12-08T10:00:00',
+    services: ['shopify-ecommerce', 'meta-ads', 'email-marketing'],
+    region: 'uae',
+    lede: 'Shopify makes it easy to open a store. Making it work for UAE shoppers takes a few decisions most templates don\'t make for you. Get these right before launch and you avoid the abandoned checkouts, failed deliveries and refund headaches that hit most new stores.',
+    body: `
+<h2>Business and legal</h2>
+<ul>
+<li>Make sure your trade licence covers selling online.</li>
+<li>Get advice on VAT registration and on how VAT shows on your prices and invoices.</li>
+<li>Publish clear shipping, returns and refund policies. UAE shoppers check them before they buy.</li>
+</ul>
+<h2>Payments</h2>
+<ul>
+<li>Check which payment gateways are available for your UAE store and set up cards and Apple Pay.</li>
+<li>Consider buy-now-pay-later options popular in the region, such as Tabby or Tamara, especially for higher-priced products.</li>
+<li>Decide on cash on delivery. Many shoppers still expect it, so if you offer it, confirm COD orders by WhatsApp or phone before dispatch to cut failed deliveries.</li>
+<li>Price in AED. If you also sell across the GCC, set up local currencies with Shopify Markets.</li>
+</ul>
+<h2>Checkout and addresses</h2>
+<ul>
+<li>The UAE doesn't use postcodes widely, so don't make the postcode field required.</li>
+<li>Ask for an area or landmark and a mobile number. Couriers rely on them.</li>
+<li>Keep checkout short: guest checkout on, and only the fields you need.</li>
+</ul>
+<h2>Shipping</h2>
+<ul>
+<li>Shoppers in Dubai often expect same-day or next-day delivery. Show the delivery promise on product pages, not just at checkout.</li>
+<li>Pick a courier that covers all seven emirates, and decide whether you'll ship to the rest of the GCC.</li>
+<li>Set free-shipping thresholds that protect your margin.</li>
+</ul>
+<h2>Language</h2>
+<p>Decide whether to launch in English only or English and Arabic. If you add Arabic, check the theme supports right-to-left layout properly. Don't rely on raw machine translation.</p>
+<h2>Tracking and marketing</h2>
+<ul>
+<li>GA4, Meta Pixel with the Conversions API, Google Ads and TikTok tracking set up and tested before you spend a dirham on <a href="/services/meta-ads/">ads</a>.</li>
+<li><a href="/services/email-marketing/">Email</a> and WhatsApp flows ready: welcome, abandoned checkout and post-purchase.</li>
+<li>Fast pages on mobile: compress images and keep apps to the ones you actually use.</li>
+</ul>
+<h2>How we launch Shopify stores for UAE brands</h2>
+<p>We build and configure <a href="/services/shopify-ecommerce/">Shopify stores</a> for the UAE and GCC: payments, checkout, tracking and launch campaigns as one project. Our team works from Bengaluru, 1.5 hours ahead of the UAE, so our working day covers yours (<a href="/digital-marketing-agency-uae/">how we work with UAE and GCC brands</a>).</p>
+<p><strong>Get a free Shopify CRO teardown:</strong> we'll review your store or launch plan and show you what to fix before you scale ads.</p>`
+  },
+  {
+    slug: 'performance-marketing-agency-vs-in-house',
+    title: 'Performance Marketing Agency vs In-House: How to Decide',
+    seoTitle: 'Performance Marketing Agency vs In-House: How to Decide',
+    description: 'Should you hire a performance marketing agency or build an in-house team? Cost, speed, skills and control compared, plus the hybrid model. Book a free call.',
+    published: '2026-12-08T10:00:00', modified: '2026-12-08T10:00:00',
+    services: ['growth-consulting', 'meta-ads', 'google-ads'],
+    lede: 'Every growing business hits this question: keep paying an agency, or hire people and bring marketing in-house? There isn\'t one right answer, but there is a right answer for your stage. Here\'s how to decide.',
+    body: `
+<h2>What it really takes in-house</h2>
+<p>Performance marketing isn't one job. Running paid media properly needs:</p>
+<ul>
+<li>A media buyer for <a href="/services/meta-ads/">Meta</a> and <a href="/services/google-ads/">Google</a> (often two different people).</li>
+<li>Creative: designers and video editors producing new ads every week.</li>
+<li>Tracking and analytics: someone who can fix GA4, pixels and conversion APIs when they break.</li>
+<li>Landing pages and CRO: design and development time to improve where the traffic lands.</li>
+<li>Strategy: someone senior who decides where the money goes.</li>
+</ul>
+<p>Add tools and software, recruitment time, training, and cover for leave and resignations. One junior hire rarely covers all of it.</p>
+<h2>Agency vs in-house at a glance</h2>
+<table>
+<thead><tr><th></th><th>Agency</th><th>In-house</th></tr></thead>
+<tbody>
+<tr><td>Speed to start</td><td>Days to weeks</td><td>Months to hire and train</td></tr>
+<tr><td>Range of skills</td><td>A whole team</td><td>Usually one or two people</td></tr>
+<tr><td>Cost</td><td>Monthly fee, no hiring overhead</td><td>Salaries, tools, recruitment</td></tr>
+<tr><td>Brand knowledge</td><td>Has to be built and shared</td><td>Deep and immediate</td></tr>
+<tr><td>Control</td><td>Through reporting and reviews</td><td>Direct, day to day</td></tr>
+<tr><td>Fresh ideas</td><td>Sees what works across many accounts</td><td>Can get inward-looking</td></tr>
+</tbody>
+</table>
+<h2>When an agency makes more sense</h2>
+<ul>
+<li>You need results soon and can't wait months to hire.</li>
+<li>Your spend isn't yet big enough to justify a full team.</li>
+<li>You need several skills (media, creative, tracking, landing pages) but not full-time.</li>
+</ul>
+<h2>When in-house makes more sense</h2>
+<ul>
+<li>Marketing is your core competitive advantage and spend is large and steady.</li>
+<li>You need someone embedded with product and sales every day.</li>
+<li>You can attract and keep strong specialists.</li>
+</ul>
+<h2>The hybrid model</h2>
+<p>Many growing companies land in the middle: an in-house marketing lead who owns strategy and the brand, working with an agency for execution and specialist skills. You keep control and gain a team.</p>
+<h2>Questions to ask any agency</h2>
+<ol>
+<li>Who will actually work on my account, and how senior are they?</li>
+<li>Will I own the ad accounts, pixels and data?</li>
+<li>How do you report: clicks, or leads and revenue?</li>
+<li>What's the notice period, and what happens to my assets if we part ways?</li>
+</ol>
+<p>If an agency won't give you ownership of your accounts, walk away.</p>
+<h2>How we work at HashSlash</h2>
+<p>We work as your <a href="/services/marketing/">marketing team</a> or alongside your in-house lead: paid media, creative, tracking and landing pages under one roof, reported on revenue. You own every account and every pixel. If you're not sure which model fits, our <a href="/services/growth-consulting/">growth consulting</a> starts there.</p>
+<p><strong>Book a free strategy call:</strong> we'll look at your current set-up and tell you honestly which model fits your stage.</p>`
+  },
+  {
+    slug: 'growth-audit-checklist',
+    title: 'Growth Audit Checklist: Score Your Business in 30 Minutes',
+    seoTitle: 'Growth Audit Checklist: Score Your Business in 30 Minutes',
+    description: 'Score your website, ads, tracking, CRM and retention in 30 minutes with this growth audit checklist, and find your biggest leak. Book a free growth call.',
+    published: '2026-12-08T10:00:00', modified: '2026-12-08T10:00:00',
+    services: ['growth-consulting', 'conversion-rate-optimisation', 'crm-marketing-automation'],
+    lede: 'Most businesses don\'t have a traffic problem or a sales problem. They have a leak somewhere between the two, and they keep pouring money in at the top. This checklist finds the leak. Score each line 0 (no), 1 (partly) or 2 (yes), then look at which section scores lowest.',
+    body: `
+<h2>1. Website and conversion</h2>
+<ul>
+<li>Our homepage says what we do and who it's for in one sentence.</li>
+<li>Key pages load fast on mobile.</li>
+<li>Every page has one clear next step.</li>
+<li>Our forms are short, and WhatsApp or a call is an option.</li>
+</ul>
+<h2>2. Traffic and ads</h2>
+<ul>
+<li>We know which channel brings our best customers, not just the most clicks.</li>
+<li>We refresh ad creative regularly.</li>
+<li>Search ads have negative keywords and are reviewed weekly.</li>
+<li>We rank on Google for the services we sell.</li>
+</ul>
+<h2>3. Tracking and data</h2>
+<ul>
+<li>GA4 and the ad platforms all record leads and sales.</li>
+<li>We know our cost per lead and cost per customer by channel.</li>
+<li>Leads are tagged with their source in our CRM.</li>
+</ul>
+<h2>4. Sales and follow-up</h2>
+<ul>
+<li>Every lead gets a reply within the hour.</li>
+<li>Leads go into a CRM, not a spreadsheet or someone's phone.</li>
+<li>Unconverted leads get automatic follow-up.</li>
+</ul>
+<h2>5. Retention</h2>
+<ul>
+<li>We have automated welcome, post-purchase and win-back messages.</li>
+<li>We know our repeat purchase rate or renewal rate.</li>
+<li>We ask happy customers for reviews and referrals.</li>
+</ul>
+<h2>Reading your score</h2>
+<p>Your lowest section is your biggest leak, and fixing it usually beats spending more on ads. A typical pattern: strong traffic (section 2), weak follow-up (section 4). Twice the ad budget won't fix leads that wait a day for a reply.</p>
+<h2>What to do next</h2>
+<ul>
+<li><strong>Lowest in 1:</strong> start with <a href="/services/conversion-rate-optimisation/">conversion rate optimisation</a>.</li>
+<li><strong>Lowest in 2:</strong> review channel mix and creative.</li>
+<li><strong>Lowest in 3:</strong> fix <a href="/services/tracking-analytics/">tracking</a> before spending more.</li>
+<li><strong>Lowest in 4:</strong> set up a CRM and <a href="/services/crm-marketing-automation/">automated follow-up</a>.</li>
+<li><strong>Lowest in 5:</strong> build <a href="/services/retention/">retention</a> flows.</li>
+</ul>
+<h2>How we run growth audits at HashSlash</h2>
+<p>We go through every section with your real data, find the biggest leaks, and give you a 90-day plan ranked by impact. If you want, we run it with you across website, marketing and sales. See <a href="/services/growth/">our growth services</a>.</p>
+<p><strong>Book a free growth diagnostic call:</strong> bring your scores and we'll tell you what we'd fix first.</p>`
   }
 ];
