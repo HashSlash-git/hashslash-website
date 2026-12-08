@@ -156,7 +156,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   display: grid; place-items: center;
   width: 36px; height: 36px; border-radius: 50%;
   background: #fff; color: #000;
-  font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: 13px; letter-spacing: -.04em;
+  font-family: var(--f-display); font-weight: 900; font-size: 13px; letter-spacing: -.04em;
 }
 .nav__word { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; letter-spacing: .02em; font-size: .95rem; }
 .nav__links { display: flex; gap: 2px; }
@@ -289,7 +289,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   display: grid; place-items: center;
   will-change: transform;
 }
-.core__mark { font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: clamp(2.2rem, 4.6vw, 4.4rem); letter-spacing: -.05em; line-height: 1; }
+.core__mark { font-family: var(--f-display); font-weight: 900; font-size: clamp(2.2rem, 4.6vw, 4.4rem); letter-spacing: -.05em; line-height: 1; }
 .core__ring { position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.25); animation: spin 30s linear infinite; }
 
 /* ==========================================================
@@ -320,7 +320,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   font-size: clamp(1.45rem, 3.7vw, 3.9rem);
   line-height: 1.08; letter-spacing: -.025em;
 }
-.manifesto__sub b { font-style: italic; font-weight: 900; }
+.manifesto__sub b { font-weight: 900; }
 .manifesto__sub .w { display: inline-block; }
 /* desktop: smaller, wider measure (phones keep the sizes above) */
 @media (min-width: 769px) {
