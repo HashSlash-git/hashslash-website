@@ -38,5 +38,5 @@ RewriteRule ^(the-death-of-organic-reach-the-ugc-strategy-for-2026|ugc-strategy-
 RewriteRule ^(tech-resources|knowledge-hub)/?$ https://hash-slash.com/services/ [R=301,L]
 
 # Spam pages planted during the 2026 hack: 410 Gone makes Google drop them faster than a 404.
-RewriteRule (casino|kazino|magicqa|freshbet|pinco|chicken-road) - [G,NC]
+RewriteRule (casino|kazino|magicqa|freshbet|pinco|pin-?up|chicken-road) - [G,NC]
 RewriteRule ^(manga|sushi)\.php$ - [G,NC]
