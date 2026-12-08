@@ -32,6 +32,8 @@ RewriteRule ^ai-agentic-development/?$ https://hash-slash.com/services/ai-integr
 RewriteRule ^privacy-policy-2/?$ https://hash-slash.com/privacy-policy/ [R=301,L]
 RewriteRule ^terms-conditions/?$ https://hash-slash.com/terms/ [R=301,L]
 RewriteRule ^post-corporate-digital-agency/?$ https://hash-slash.com/ [R=301,L]
+# Old UGC strategy articles (removed; still in Search Console, added 2026-12-08) -> the UGC and creative service.
+RewriteRule ^(the-death-of-organic-reach-the-ugc-strategy-for-2026|ugc-strategy-2026)/?$ https://hash-slash.com/services/content-video/ [R=301,L]
 # Old blog hubs: no blog index exists, so send them to the services overview.
 RewriteRule ^(tech-resources|knowledge-hub)/?$ https://hash-slash.com/services/ [R=301,L]
 

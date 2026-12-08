@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import ArticlePage from '../components/ArticlePage.astro';
 import { getPages, getArticles } from '../lib/content.js';
+import { seoFor } from '../data/seo.js';
 
 export async function getStaticPaths() {
   const pages = (await getPages()).map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 const { p, a } = Astro.props;
 const longest = p ? Math.max(...p.title.split(' ').map((w) => w.length)) : 0;
 const url = a ? `https://hash-slash.com/${a.slug}/` : '';
+const meta = a ? seoFor(`/${a.slug}/`) : {};
 const articleLd = a && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,7 +36,7 @@ const articleLd = a && {
 };
 ---
 {a ? (
-  <Base title={a.seoTitle ?? `${a.title} | HashSlash`} description={a.description} bodyClass="is-page is-article">
+  <Base title={meta.title ?? a.seoTitle ?? `${a.title} | HashSlash`} description={meta.description ?? a.description} bodyClass="is-page is-article">
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
     <ArticlePage a={a} />
   </Base>
