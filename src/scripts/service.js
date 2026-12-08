@@ -15,13 +15,15 @@ export function initService() {
     return;
   }
 
-  /* ---------- hero intro ---------- */
+  /* ---------- hero intro ----------
+     The intro paragraph (.svc-hero__lede) is left out of the fade on purpose: it is usually the page's
+     largest text, so showing it at first paint keeps Largest Contentful Paint fast. */
   const delay = document.documentElement.classList.contains('pt-in') ? .55 : .1;
   const hero = $('.svc-hero, .hub-hero');
   if (hero) {
     const tl = gsap.timeline({ delay, defaults: { ease: 'expo.out' } });
     tl.fromTo($$('.line__in', hero), { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.2, stagger: .08 })
-      .fromTo($$('.crumbs, .svc-hero__eye, .svc-hero__lede, .svc-hero__for, .hero__ctas, .hub-hero__meta', hero), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .07 }, .2);
+      .fromTo($$('.crumbs, .svc-hero__eye, .svc-hero__for, .hero__ctas', hero), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .07 }, .2);
     const orb = $('.svc-orb', hero);
     if (orb) {
       tl.fromTo(orb, { scale: .6, opacity: 0, rotate: -40 }, { scale: 1, opacity: 1, rotate: 0, duration: 1.4, ease: 'expo.out' }, .1);
@@ -36,10 +38,12 @@ export function initService() {
 
   /* ---------- signature moment (pinned + scrubbed) ---------- */
   if (moment) {
-    const tl = buildMoment(moment);
+    // Building the demo timeline is heavy, so phones build it only when the section is about a screen away
+    // (keeps it out of page load). Desktop still builds it up front because the section pins.
+    let tl;
+    const build = () => { if (!tl) { tl = buildMoment(moment); tl.paused(false); } return tl; };
     const steps = $$('.moment__steps li', moment);
     const bar = $('.moment__bar span', moment);
-    tl.paused(false);
     const onUpdate = (self) => {
       const i = Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999));
       steps.forEach((s, k) => { s.classList.toggle('is-on', k <= i); s.classList.toggle('is-current', k === i); });
@@ -48,9 +52,18 @@ export function initService() {
     gsap.matchMedia().add({ phone: '(max-width: 768px)', wide: '(min-width: 769px)' }, (ctx) => {
       // Desktop: pinned for 2.2 screens. Phones: no pin (it left long empty-looking stretches);
       // the demo plays while the section scrolls through the screen instead.
-      ScrollTrigger.create(ctx.conditions.phone
-        ? { trigger: moment, start: 'top 70%', end: 'bottom 60%', scrub: 1, animation: tl, invalidateOnRefresh: true, onUpdate }
-        : { trigger: moment, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.2), pin: true, scrub: 1, animation: tl, invalidateOnRefresh: true, anticipatePin: 1, onUpdate });
+      if (ctx.conditions.wide) {
+        ScrollTrigger.create({ trigger: moment, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.2), pin: true, scrub: 1, animation: build(), invalidateOnRefresh: true, anticipatePin: 1, onUpdate });
+        return;
+      }
+      let st;
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        st = ScrollTrigger.create({ trigger: moment, start: 'top 70%', end: 'bottom 60%', scrub: 1, animation: build(), invalidateOnRefresh: true, onUpdate });
+      }, { rootMargin: '100% 0px' });
+      io.observe(moment);
+      return () => { io.disconnect(); st?.kill(); };
     });
   }
 
