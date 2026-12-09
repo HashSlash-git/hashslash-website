@@ -813,5 +813,51 @@ export const newArticles = [
 <h2>How we work with overseas clients</h2>
 <p>HashSlash is a Bengaluru team running <a href="/services/marketing/">marketing</a>, <a href="/services/dev-tech/">websites and development</a> and automation for businesses in India, the Gulf, the UK and Australia. You talk to the people doing the work, own every account, and get reports tied to revenue. See how we work with clients in <a href="/digital-marketing-agency-uk/">the UK</a>, <a href="/digital-marketing-agency-australia/">Australia</a>, <a href="/digital-marketing-agency-uae/">the UAE</a> and <a href="/digital-marketing-agency-saudi-arabia/">Saudi Arabia</a>.</p>
 <p><strong>Book a free strategy call:</strong> we'll talk through what you want to outsource and how we'd set it up.</p>`
+  },
+  {
+    slug: 'philippines-va-or-managed-marketing-team',
+    title: 'Philippines VA or Managed Marketing Team? A Guide for Australian Businesses',
+    seoTitle: 'Marketing VA in the Philippines or a Managed Team?',
+    description: 'Hiring a marketing VA in the Philippines or a managed offshore team? What each is good at, the hidden costs, and how to choose for your business.',
+    published: '2026-12-09T15:00:00', modified: '2026-12-09T15:00:00',
+    services: ['growth-consulting', 'google-ads', 'crm-marketing-automation'],
+    region: 'australia',
+    lede: 'Many Australian businesses outsource marketing offshore, and the first option most look at is a virtual assistant in the Philippines. For a lot of tasks that\'s a smart choice. For others, a single assistant ends up stretched across work that needs several specialists. This guide explains the difference, so you hire the right thing for the job.',
+    body: `
+<h2>Two different things</h2>
+<p>A <strong>virtual assistant (VA)</strong> is one person who works for you, on tasks you set, managed by you. A <strong>managed team</strong> is a group of specialists (ads, SEO, websites, tracking, automation) who set the plan, do the work, check each other's output and answer for results. Neither is better in general. They solve different problems.</p>
+<h2>Where a Philippines VA is a great fit</h2>
+<ul>
+<li>Inbox, calendar and admin</li>
+<li>Customer support and live chat</li>
+<li>CRM data entry and lead list building</li>
+<li>Scheduling social posts from a content calendar you've approved</li>
+<li>Simple graphics from your templates</li>
+</ul>
+<p>The Philippines has a large, experienced VA market and strong English. Time zones help too: Manila is 2 hours behind Sydney (3 during daylight saving) and on the same time as Perth, so your VA's working day lines up closely with yours.</p>
+<h2>Where a single VA struggles</h2>
+<ul>
+<li><strong>Strategy:</strong> deciding which channels, offers and budgets to back needs experience across many accounts, not just task skills.</li>
+<li><strong>Ad accounts:</strong> Google, Meta and LinkedIn campaigns spend your money every hour. They need someone who can read the data and make the call, not just follow instructions.</li>
+<li><strong>Tracking:</strong> GA4, the Meta Pixel, conversion APIs and CRM attribution are technical. When they break, every report after that is wrong.</li>
+<li><strong>Websites and automation:</strong> development, Shopify, landing pages and CRM workflows are specialist work.</li>
+<li><strong>Cover:</strong> when one person is sick, on leave or moves on, the work stops and the knowledge goes with them.</li>
+</ul>
+<h2>The hidden cost: your time</h2>
+<p>With a VA, you are the marketing manager. You write the briefs, check the work, set the strategy and own the results. If you have that time and experience, it can work well. If you don't, the real cost is the hours you spend managing, and the mistakes nobody catches.</p>
+<p>A managed team takes that on: a lead who owns the plan, specialists for each channel, quality checks inside the team, and reporting on leads and revenue.</p>
+<h2>Many businesses use both</h2>
+<p>A common setup is a VA for admin and support, and a specialist team for growth: ads, SEO, the website and automation. The VA handles the day-to-day; the team handles the work that needs expertise. They can share the same CRM and channel.</p>
+<h2>Questions to ask, whichever you choose</h2>
+<ol>
+<li>Who will actually do the work, and can you speak to them?</li>
+<li>Will every ad account, website and dataset be set up in your name?</li>
+<li>How will results be reported: tasks completed, or leads and revenue?</li>
+<li>How will they handle customer data under the Privacy Act, including the rules on sending personal information overseas (APP 8)? Check with your own advisers.</li>
+<li>Can you start with a small project or trial month?</li>
+</ol>
+<h2>Where HashSlash fits</h2>
+<p>HashSlash is a managed team in Bengaluru, India, running <a href="/services/custom-websites/">websites</a>, <a href="/services/google-ads/">Google</a> and <a href="/services/meta-ads/">Meta ads</a>, <a href="/services/seo/">SEO</a> and <a href="/services/crm-marketing-automation/">CRM automation</a> for Australian businesses. Our time zone overlap is shorter than Manila's: Sydney is 4.5 to 5.5 hours ahead of us and Perth 2.5, so our morning is your afternoon for live calls, and work is ready by your next morning. You talk directly to the people doing the work, every account stays in your name, and we report on leads and revenue. <a href="/digital-marketing-agency-australia/">See how we work with Australian businesses</a>.</p>
+<p><strong>Book a free call:</strong> tell us what you're doing in-house or with a VA now, and we'll show you where a specialist team would add the most.</p>`
   }
 ];

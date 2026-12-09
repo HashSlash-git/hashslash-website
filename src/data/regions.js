@@ -122,6 +122,7 @@ export const regions = [
       { q: 'Are you based in Australia?', a: 'No. Our team is in Bengaluru, India. Our morning overlaps your afternoon for calls, and work is ready by your next morning.' },
       { q: 'Do you work within Australian privacy rules?', a: 'We set up consent, tracking and lead capture to work within the Privacy Act and the Australian Privacy Principles, alongside your own advisers.' },
       { q: 'Do you work with Shopify stores in Australia?', a: 'Yes. We build and optimise Shopify stores and run the Google and Meta campaigns that drive them.' },
+      { q: 'How is this different from hiring a VA in the Philippines?', a: 'A virtual assistant is one person you brief and manage, and is a great fit for admin, inbox and support work. We are a managed team of specialists across ads, SEO, websites and automation, with our own strategy and quality checks, accountable for leads and revenue. Many businesses use both.' },
       { q: 'How do we start?', a: 'Book a free call. We review your website, ads and tracking and send you a prioritised fix list.' }
     ],
     areaServed: [{ '@type': 'Country', name: 'Australia' }]
