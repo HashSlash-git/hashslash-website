@@ -687,5 +687,131 @@ export const newArticles = [
 <h2>How we help</h2>
 <p>We design and build <a href="/services/custom-websites/">B2B websites</a> and fix <a href="/services/conversion-rate-optimisation/">conversion</a> on existing ones, with <a href="/services/tracking-analytics/">tracking</a> set up so you see what changed.</p>
 <p><strong>Book a free website teardown:</strong> we'll run these 20 checks on your site and send you the top fixes.</p>`
+  },
+  {
+    slug: 'abm-for-small-b2b-teams',
+    title: 'Account-Based Marketing for Small B2B Teams: A Playbook',
+    seoTitle: 'Account-Based Marketing for Small B2B Teams: A Playbook',
+    description: 'ABM without a big team or budget: pick target accounts, reach the buying group, and measure pipeline. A practical playbook. Book a free ABM planning call.',
+    published: '2026-12-09T12:00:00', modified: '2026-12-09T12:00:00',
+    services: ['linkedin-ads', 'funnels-lead-generation', 'crm-marketing-automation'],
+    lede: 'Account-based marketing sounds like something only enterprise teams with expensive tools can do. It isn\'t. At its core, ABM means choosing the companies you want to win and focusing your marketing and sales on them, rather than on anyone who clicks. A small team can do that well, often better, because it can move fast.',
+    body: `
+<h2>Step 1: Pick your accounts</h2>
+<p>Start with 50 to 200 companies, not thousands. Use your best current customers as the template: same industry, size, region and the problem you solve. Split them into tiers: a handful of top-priority accounts that get personal attention, and the rest that get lighter, more automated outreach.</p>
+<h2>Step 2: Map the buying group</h2>
+<p>B2B purchases involve several people: the person with the problem, their manager, finance and often IT or legal. List the roles you need to reach in each account, and what each of them cares about.</p>
+<h2>Step 3: Warm the accounts up</h2>
+<ul>
+<li><a href="/services/linkedin-ads/">LinkedIn ads</a> targeted at your company list, by job function and seniority.</li>
+<li>Useful content for each role, such as a guide for the user and an ROI summary for finance.</li>
+<li>Website retargeting for anyone from a target account who visits.</li>
+<li>Personal connection requests and messages from your founders or sales team.</li>
+</ul>
+<h2>Step 4: Reach out at the right moment</h2>
+<p>When an account shows interest, such as several visits, an ad engagement or a content download, sales gets an alert and follows up with something relevant to what they looked at.</p>
+<h2>Step 5: Measure accounts, not leads</h2>
+<p>Track how many target accounts are engaged, how many have a meeting, how many have an open opportunity and how much revenue they produce. Cost per lead matters much less in ABM.</p>
+<h2>What you need, and what you don't</h2>
+<p>A CRM, LinkedIn Campaign Manager and a way to see which companies visit your site. You don't need an expensive ABM platform to start.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Too many accounts.</li>
+<li>Generic ads that could be for anyone.</li>
+<li>Marketing and sales working from different lists.</li>
+<li>Giving up before the long B2B sales cycle has had time to show results.</li>
+</ul>
+<h2>How we help</h2>
+<p>We build the account list with you, run the LinkedIn campaigns, and set up the <a href="/services/crm-marketing-automation/">CRM alerts and reporting</a> so sales knows who to call and when. See also our <a href="/services/funnels-lead-generation/">funnels and lead generation</a> work.</p>
+<p><strong>Book a free ABM planning call:</strong> we'll help you pick your first target accounts and plan the first 90 days.</p>`
+  },
+  {
+    slug: 'growth-retainer-what-to-include',
+    title: 'What a Growth Retainer Should Include (and What to Avoid)',
+    seoTitle: 'What a Growth Retainer Should Include (and What to Avoid)',
+    description: 'What a growth marketing retainer should include: strategy, channels, creative, tracking, reporting and ownership. Questions to ask first. Book a free call.',
+    published: '2026-12-09T12:00:00', modified: '2026-12-09T12:00:00',
+    services: ['growth-consulting', 'reporting', 'tracking-analytics'],
+    lede: 'A growth retainer is a monthly agreement where an agency runs your marketing and growth work on an ongoing basis. Done well, it gives you a team for less than the cost of hiring one. Done badly, it\'s a monthly fee for a report nobody reads. Here\'s what a good one includes.',
+    body: `
+<h2>What a good retainer includes</h2>
+<ul>
+<li><strong>Strategy:</strong> a written plan with goals, target customers, channels and budget, reviewed every quarter.</li>
+<li><strong>Channel management:</strong> the paid, search, email or social channels that fit your goals, not every channel at once.</li>
+<li><strong>Creative:</strong> new ads, landing pages and content every month, because the same ads stop working.</li>
+<li><strong>Tracking:</strong> GA4, ad platform conversions and CRM sources set up and maintained, so results can be trusted.</li>
+<li><strong>Testing:</strong> a regular list of experiments, with what was learned from each.</li>
+<li><strong>Reporting:</strong> a short weekly update and a monthly review, tied to leads, sales and revenue.</li>
+<li><strong>A named team:</strong> you know who works on your account and can talk to them directly.</li>
+</ul>
+<h2>What the contract should say</h2>
+<ul>
+<li>Exactly what's included each month, and what costs extra.</li>
+<li>That you own every ad account, pixel, website and dataset.</li>
+<li>The notice period, and what's handed over if you part ways.</li>
+<li>Whether ad spend is included in the fee or paid by you directly. Paying platforms directly keeps it transparent.</li>
+</ul>
+<h2>Warning signs</h2>
+<ul>
+<li>Reports full of impressions and clicks but no revenue.</li>
+<li>Accounts set up in the agency's name.</li>
+<li>Long lock-in contracts before any results.</li>
+<li>No clear person responsible for your account.</li>
+</ul>
+<h2>Questions to ask before you sign</h2>
+<ol>
+<li>Who will work on my account, and how senior are they?</li>
+<li>What will you do in the first 30, 60 and 90 days?</li>
+<li>How will we know if it's working?</li>
+<li>What happens to my accounts and data if we stop?</li>
+</ol>
+<h2>How our retainers work</h2>
+<p>We start with an audit and a 90-day plan from our <a href="/services/growth-consulting/">growth consulting</a> team, run the channels, creative and <a href="/services/tracking-analytics/">tracking</a> as one team, and <a href="/services/reporting/">report</a> on leads and revenue. You own everything. See all our <a href="/services/growth/">growth services</a>.</p>
+<p><strong>Book a free growth call:</strong> we'll look at where you are and tell you what a retainer should cover for your stage.</p>`
+  },
+  {
+    slug: 'outsourcing-marketing-to-india',
+    title: 'Outsourcing Marketing to India: How It Works in Practice',
+    seoTitle: 'Outsourcing Marketing to India: How It Works in Practice',
+    description: 'How outsourcing marketing or development to an Indian team works: models, time zones, ownership, data rules and what to check first. Book a free call.',
+    published: '2026-12-09T12:00:00', modified: '2026-12-09T12:00:00',
+    services: ['growth-consulting', 'funnels-lead-generation', 'custom-websites'],
+    lede: 'Businesses in the UK, Australia, the Gulf and the US outsource marketing and development to India for one main reason: access to skilled, senior people without the cost and time of hiring locally. It works well when it\'s set up properly and badly when it isn\'t. This guide covers how to set it up properly.',
+    body: `
+<h2>What you can outsource</h2>
+<p>Paid media (Google, Meta and LinkedIn ads), SEO and content, websites and Shopify stores, CRM and marketing automation, design, and ongoing development.</p>
+<h2>The three common models</h2>
+<ul>
+<li><strong>Project:</strong> a fixed scope and price, such as a website build. Good for a clear, one-off job.</li>
+<li><strong>Retainer:</strong> a monthly fee for ongoing work, such as running ads and SEO. Good when the work never really stops.</li>
+<li><strong>Dedicated team:</strong> people who work only on your account, managed with your own tools. Good when you need ongoing capacity and want close control.</li>
+</ul>
+<h2>Making time zones work</h2>
+<p>Bengaluru is 5.5 hours ahead of the UK (4.5 in British summer time), 1.5 to 2.5 hours ahead of the Gulf and 2.5 to 5.5 hours behind Australia, so the working days overlap for live calls. For the US, the overlap is short, so most work moves overnight and is ready by your morning. Agree a fixed call time each week and keep everything else in writing.</p>
+<h2>Communication that works</h2>
+<p>One shared channel (Slack, Teams or WhatsApp), a named lead on the agency side, written weekly updates, and a monthly review call.</p>
+<h2>Ownership and data</h2>
+<ul>
+<li>Every ad account, website, code repository and dataset should be in your name.</li>
+<li>Contracts should cover confidentiality and the ownership of the work.</li>
+<li>Check how the team will handle personal data under the rules that apply to you, such as UK GDPR, the Australian Privacy Act or Saudi Arabia's PDPL, with your own legal team.</li>
+</ul>
+<h2>What to check before you sign</h2>
+<ol>
+<li>Who will actually do the work, and can you speak to them?</li>
+<li>Examples of similar work, and references you can contact.</li>
+<li>How they report: activity, or leads and revenue?</li>
+<li>A small first project or trial month before a long commitment.</li>
+</ol>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li>Choosing on price alone.</li>
+<li>Unclear briefs.</li>
+<li>No single owner on your side.</li>
+<li>Handing over accounts in the agency's name.</li>
+</ul>
+<h2>How we work with overseas clients</h2>
+<p>HashSlash is a Bengaluru team running <a href="/services/marketing/">marketing</a>, <a href="/services/dev-tech/">websites and development</a> and automation for businesses in India, the Gulf, the UK and Australia. You talk to the people doing the work, own every account, and get reports tied to revenue. See how we work with clients in <a href="/digital-marketing-agency-uk/">the UK</a>, <a href="/digital-marketing-agency-australia/">Australia</a>, <a href="/digital-marketing-agency-uae/">the UAE</a> and <a href="/digital-marketing-agency-saudi-arabia/">Saudi Arabia</a>.</p>
+<p><strong>Book a free strategy call:</strong> we'll talk through what you want to outsource and how we'd set it up.</p>`
   }
 ];
