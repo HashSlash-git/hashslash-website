@@ -545,5 +545,147 @@ export const newArticles = [
 <h2>How we run growth audits at HashSlash</h2>
 <p>We go through every section with your real data, find the biggest leaks, and give you a 90-day plan ranked by impact. If you want, we run it with you across website, marketing and sales. See <a href="/services/growth/">our growth services</a>.</p>
 <p><strong>Book a free growth diagnostic call:</strong> bring your scores and we'll tell you what we'd fix first.</p>`
+  },
+  {
+    slug: 'linkedin-ads-for-saas',
+    title: 'LinkedIn Ads for SaaS: How to Turn Clicks into Demos',
+    seoTitle: 'LinkedIn Ads for SaaS: How to Turn Clicks into Demos',
+    description: 'How SaaS companies use LinkedIn Ads to book demos: targeting, offers, lead gen forms, retargeting and CRM tracking. Get a free LinkedIn ads audit.',
+    published: '2026-12-09T10:00:00', modified: '2026-12-09T10:00:00',
+    services: ['linkedin-ads', 'funnels-lead-generation', 'crm-marketing-automation'],
+    lede: 'LinkedIn is the one ad platform where you can target buyers by job title, seniority and company. That makes it the natural home for SaaS ads. It also makes it expensive, so campaigns that aren\'t built around demos and pipeline burn budget fast. Here\'s how to set it up properly.',
+    body: `
+<h2>Start from your ideal customer, not the audience builder</h2>
+<p>Write down the company size, industries, regions and job titles of the customers who stay and pay the most. Every targeting choice below comes from that list.</p>
+<h2>Targeting that works for SaaS</h2>
+<ul>
+<li>Job function plus seniority, rather than long lists of job titles that miss people with unusual titles.</li>
+<li>Company size and industry to keep spend on companies that can afford you.</li>
+<li>Company lists (account-based targeting) when you know exactly who you want to sell to.</li>
+<li>Website retargeting and contact lists for people who already know you.</li>
+<li>Turn off audience expansion and the LinkedIn Audience Network until you have a baseline. Both widen reach at the cost of quality.</li>
+</ul>
+<h2>Match the offer to the stage</h2>
+<ul>
+<li><strong>Cold audiences:</strong> something useful with no sales pitch, such as a benchmark report, template or short guide.</li>
+<li><strong>Warm audiences</strong> (visited the site, engaged with an ad): a webinar, case study or product walkthrough.</li>
+<li><strong>Hot audiences</strong> (pricing page visitors, trial users): a demo or a call with an expert.</li>
+</ul>
+<h2>Formats</h2>
+<p>Single-image ads and document ads for reach, video for explaining the product, and Lead Gen Forms when you want volume without a landing page. Lead Gen Forms convert well because they prefill details from the profile, but they also bring in more casual leads, so qualify them quickly.</p>
+<h2>Track pipeline, not clicks</h2>
+<p>Install the Insight Tag, set up the Conversions API, and sync leads into your <a href="/services/crm-marketing-automation/">CRM</a> with their campaign source. Judge campaigns on demos booked, opportunities and revenue, not cost per lead.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Audiences that are too broad.</li>
+<li>One ad running for months.</li>
+<li>Sending cold traffic straight to a demo form.</li>
+<li>No follow-up when a lead comes in.</li>
+</ul>
+<h2>How we run LinkedIn Ads for SaaS</h2>
+<p>We build <a href="/services/linkedin-ads/">LinkedIn campaigns</a> around your ideal customer, run creative tests every month, and connect every lead to your CRM so you see which ads produce pipeline. For the full journey from ad to booked demo, see our <a href="/services/funnels-lead-generation/">funnels and lead generation</a> work.</p>
+<p><strong>Get a free LinkedIn ads audit:</strong> we'll review your targeting, offers and tracking and tell you what we'd change first.</p>`
+  },
+  {
+    slug: 'crm-ai-automation-b2b-sales',
+    title: 'CRM and AI Automation for B2B Sales Teams: What to Automate',
+    seoTitle: 'CRM and AI Automation for B2B Sales Teams: What to Automate',
+    description: 'What B2B sales teams should automate in their CRM, where AI actually helps, and where to keep people in charge. Book a free CRM and automation audit.',
+    published: '2026-12-09T10:00:00', modified: '2026-12-09T10:00:00',
+    services: ['crm-marketing-automation', 'ai-integrations', 'business-automation'],
+    lede: 'Most B2B sales teams don\'t lose deals to competitors. They lose them to slow replies, forgotten follow-ups and leads sitting in an inbox. A well-set-up CRM with the right automation fixes most of that before you spend anything on AI.',
+    body: `
+<h2>Get the foundations right first</h2>
+<ul>
+<li>One CRM that every lead goes into, from every source.</li>
+<li>Clear pipeline stages that match how you actually sell.</li>
+<li>The source of every lead recorded, so you know which marketing works.</li>
+</ul>
+<h2>Automations that pay for themselves</h2>
+<ul>
+<li><strong>Instant routing:</strong> new leads go to the right person straight away, by region, product or deal size.</li>
+<li><strong>Instant first reply:</strong> an email or WhatsApp message within minutes, with a link to book a call.</li>
+<li><strong>Follow-up sequences</strong> for leads that don't reply, stopping automatically when they do.</li>
+<li><strong>Tasks and reminders</strong> when a deal sits in one stage too long.</li>
+<li><strong>A weekly pipeline report</strong> sent to the team, with no manual spreadsheet.</li>
+</ul>
+<h2>Where AI genuinely helps</h2>
+<ul>
+<li>Summarising sales calls and logging the notes and next steps to the CRM.</li>
+<li>Researching a company before a call and filling in missing details.</li>
+<li>Drafting follow-up emails for a person to check and send.</li>
+<li>Answering first questions on the website and booking qualified visitors into a calendar.</li>
+<li>Cleaning up duplicate and incomplete records.</li>
+</ul>
+<h2>Where to keep people in charge</h2>
+<p>Pricing, negotiations, anything that goes to a key account, and any message an AI drafted that hasn't been read by a person.</p>
+<h2>Data and consent</h2>
+<p>Check what consent you need before automating outreach in each market, such as GDPR in the UK and EU, PDPL in Saudi Arabia and the Privacy Act in Australia, and work it through with your legal team.</p>
+<h2>A 30-day starting plan</h2>
+<ol>
+<li><strong>Week 1:</strong> clean up the pipeline and lead sources.</li>
+<li><strong>Week 2:</strong> routing and instant replies.</li>
+<li><strong>Week 3:</strong> follow-up sequences.</li>
+<li><strong>Week 4:</strong> reporting and one AI use case.</li>
+</ol>
+<h2>How we do it</h2>
+<p>We set up and connect CRMs and build the <a href="/services/crm-marketing-automation/">marketing and sales automation</a> around them, automate the manual work in between with <a href="/services/business-automation/">business automation</a>, and add <a href="/services/ai-integrations/">AI integrations</a> where they save real time.</p>
+<p><strong>Book a free CRM and automation audit:</strong> we'll map where leads leak today and what to automate first.</p>`
+  },
+  {
+    slug: 'b2b-website-conversion-checklist',
+    title: 'B2B Website Conversion Checklist: 20 Checks for More Demos',
+    seoTitle: 'B2B Website Conversion Checklist: 20 Checks for More Demos',
+    description: '20 checks to turn B2B website visitors into demo requests: messaging, proof, forms, speed, tracking and overseas buyers. Book a free website teardown.',
+    published: '2026-12-09T10:00:00', modified: '2026-12-09T10:00:00',
+    services: ['custom-websites', 'conversion-rate-optimisation', 'tracking-analytics'],
+    lede: 'B2B buyers visit your website several times before they ever fill in a form, often while comparing you with two or three competitors. These 20 checks show where you\'re losing them.',
+    body: `
+<h2>Message</h2>
+<ol>
+<li>The homepage says what you do, for whom, and the result, in one sentence.</li>
+<li>Visitors can tell within seconds whether you serve their industry and company size.</li>
+<li>Every service has its own page, not one long list.</li>
+<li>Copy talks about the buyer's problem before your features.</li>
+</ol>
+<h2>Proof</h2>
+<ol start="5">
+<li>Client logos or named case studies near the top.</li>
+<li>At least one case study with real numbers.</li>
+<li>Testimonials with a name, role and company.</li>
+<li>Security, compliance or certifications shown where buyers expect them.</li>
+</ol>
+<h2>Paths to contact</h2>
+<ol start="9">
+<li>One clear main call to action on every page.</li>
+<li>A softer option for buyers who aren't ready, such as a guide or checklist.</li>
+<li>A way to book a call directly in a calendar.</li>
+<li>Phone and WhatsApp for buyers who prefer to talk.</li>
+</ol>
+<h2>Forms</h2>
+<ol start="13">
+<li>Only the fields you need to qualify the lead.</li>
+<li>A thank-you page that says what happens next and when.</li>
+<li>Every enquiry gets a reply within the hour.</li>
+</ol>
+<h2>Speed and mobile</h2>
+<ol start="16">
+<li>Key pages load fast on mobile.</li>
+<li>Buttons and forms are easy to use on a phone.</li>
+</ol>
+<h2>Tracking</h2>
+<ol start="18">
+<li>Form submissions, calls and bookings are tracked in GA4 and your ad platforms.</li>
+<li>Every lead reaches the CRM with its source.</li>
+</ol>
+<h2>Overseas buyers</h2>
+<ol start="20">
+<li>Your working hours and time zone are clear, and the calendar shows slots in the buyer's local time.</li>
+</ol>
+<h2>Reading your score</h2>
+<p>Fix the gaps in Proof and Paths to contact first. They usually move enquiries fastest.</p>
+<h2>How we help</h2>
+<p>We design and build <a href="/services/custom-websites/">B2B websites</a> and fix <a href="/services/conversion-rate-optimisation/">conversion</a> on existing ones, with <a href="/services/tracking-analytics/">tracking</a> set up so you see what changed.</p>
+<p><strong>Book a free website teardown:</strong> we'll run these 20 checks on your site and send you the top fixes.</p>`
   }
 ];
